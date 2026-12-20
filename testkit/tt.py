@@ -3,8 +3,6 @@
 python -B testkit/tt.py setup                          # pinned Node + DSH runtime, browser check
 python -B testkit/tt.py test                           # engineering regression, every repository, L0-L3
 python -B testkit/tt.py test reading --level L3 --case P02
-python -B testkit/tt.py accept [WR-01 ...]             # load AI product-acceptance cards
-python -B testkit/tt.py evaluate [EV-01 ...]           # load real-model evaluations
 python -B testkit/tt.py up reading writing [--real --budget 80000]
 """
 import argparse
@@ -138,7 +136,7 @@ def cmd_test(cfg, args):
     """Engineering regression: automatic, scripted model for L3, never real-model lanes."""
     levels = parse_levels(args.level)
     if 'L4' in levels:
-        raise SystemExit('L4 真实模型不属于工程回归；产品验收卡用 tt.py accept，真实模型评估用 tt.py evaluate')
+        raise SystemExit('L4 真实模型不属于工程回归；真实模型验收与评估按目标插件仓的文档执行')
     plugins, others = resolve_targets(cfg, args.targets)
     if args.case is not None:
         available = []
@@ -247,50 +245,6 @@ def cmd_up(cfg, args):
     return 0
 
 
-def cmd_accept(cfg, args):
-    """Show AI product-acceptance cards. This only loads cards; it does not judge them."""
-    entries = matrix.load_acceptance()
-    if not args.ids:
-        print('AI 验收卡（真实模型；工程回归之外的产品能力验收入口）')
-        for entry in entries:
-            pending = matrix.pending_acceptance_sections(entry)
-            state = '骨架待填：' + '、'.join(pending) if pending else '已填写'
-            print(f'{entry.id:8} {entry.plugin:8} {state:18} {entry.path.relative_to(config.ROOT)}')
-        return 0
-    selected = []
-    for case in args.ids:
-        selected.extend(entry for entry in matrix.select_entry(entries, case) if entry not in selected)
-    for index, entry in enumerate(selected):
-        if index:
-            print()
-        print(entry.text.rstrip())
-        pending = matrix.pending_acceptance_sections(entry)
-        if pending:
-            print(f'\n[骨架] {entry.id} 尚未填写：{"、".join(pending)}；不能据此判定通过或失败。')
-    return 0
-
-
-def cmd_evaluate(cfg, args):
-    """Show real-model evaluations. No evaluation entries are defined in the skeleton."""
-    entries = matrix.load_evaluations()
-    if not args.ids:
-        if not entries:
-            print('暂无真实模型评估用例。格式见 tests/evaluations/README.md；评估不是发版必过项。')
-            return 0
-        print('真实模型评估（独立记录，不作为日常提交或发版必过项）')
-        for entry in entries:
-            print(f'{entry.id:8} {entry.plugin:8} {entry.path.relative_to(config.ROOT)}')
-        return 0
-    selected = []
-    for case in args.ids:
-        selected.extend(entry for entry in matrix.select_entry(entries, case) if entry not in selected)
-    for index, entry in enumerate(selected):
-        if index:
-            print()
-        print(entry.text.rstrip())
-    return 0
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -300,10 +254,6 @@ def main():
     test.add_argument('--level', default='L0-L3')
     test.add_argument('--case')
     test.add_argument('--out', type=Path)
-    accept = sub.add_parser('accept')
-    accept.add_argument('ids', nargs='*')
-    evaluate = sub.add_parser('evaluate')
-    evaluate.add_argument('ids', nargs='*')
     up = sub.add_parser('up')
     up.add_argument('targets', nargs='+')
     up.add_argument('--real', action='store_true')
@@ -311,8 +261,7 @@ def main():
     args = parser.parse_args()
     cfg = config.load()
     try:
-        return {'setup': cmd_setup, 'test': cmd_test, 'accept': cmd_accept,
-                'evaluate': cmd_evaluate, 'up': cmd_up}[args.command](cfg, args)
+        return {'setup': cmd_setup, 'test': cmd_test, 'up': cmd_up}[args.command](cfg, args)
     except matrix.MatrixLookupError as error:
         print(error, file=sys.stderr)
         return 2
