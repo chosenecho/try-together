@@ -1,6 +1,8 @@
 # 一起试试 · Try Together
 
-**有个想法，就一起试试。**
+[![一起试试 · 周末读书会实机演示](document/showcase/cover.png)](document/showcase/README.md)
+
+**有个想法，就一起试试。**　[看六个插件的实机演示](document/showcase/README.md) · [下载 79 秒合辑](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/showcase/together.mp4)
 
 在 DeepSeek Harness（DSH）里，你可以一边读 PDF 一边问，和 AI 轮流写一篇文章，或在同一张画布上接着画。想法还没成形时，先说几句，再把需求补清楚。六个插件都能单独使用。
 

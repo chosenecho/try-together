@@ -4,7 +4,7 @@
 
 ## 使用插件
 
-[安装、升级与卸载](install.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
+[实机演示与示例文件](showcase/README.md) · [安装、升级与卸载](install.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
 
 ## 要改什么
 

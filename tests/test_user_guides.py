@@ -58,3 +58,23 @@ def test_forms_match_faq_and_never_require_file_uploads():
         assert {name for name, _, _ in members()} <= set(products["attributes"]["options"])
         assert fields[-1]["id"] == "redacted"
         assert fields[-1]["attributes"]["options"][0]["required"] is True
+
+
+def test_desktop_showcase_covers_all_six_plugins():
+    folder = ROOT / "document/showcase"
+    gallery = read("document/showcase/README.md")
+    assert "](document/showcase/README.md)" in read("README.md")
+    assert "](showcase/README.md)" in read("document/README.md")
+    assert set(re.findall(r"^## (.+)$", gallery, re.M)) == {name for name, _, _ in members()}
+    for section in gallery.split("\n## ")[1:]:
+        assert len(set(re.findall(r"\]\(([\w-]+\.png)\)", section))) >= 2
+        assert section.count(".mp4)") == 1
+    for target in ("cover.png", "riverside.pdf", "riverside.txt", "riverside.svg", "together.mp4"):
+        assert target in gallery
+    for name in set(re.findall(r"([\w-]+\.(?:png|mp4|pdf|svg|txt))\)", gallery)):
+        data = (folder / name).read_bytes()
+        assert len(data) > 0
+        if name.endswith(".mp4"):
+            assert data[4:8] == b"ftyp" and b"moov" in data and b"mdat" in data
+        if name.endswith(".png"):
+            assert data.startswith(b"\x89PNG\r\n\x1a\n")
