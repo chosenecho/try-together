@@ -41,6 +41,13 @@ def test_runtime_change_even_without_version_bump():
     assert not audit.runtime_changes(before, dict(before, **{"index.json": "new", "tests/a.py": "1"}))
 
 
+def test_bilingual_readmes_do_not_require_a_plugin_release():
+    before = {"README.md": "old", "README.en.md": "old"}
+    after = {"README.md": "new", "README.en.md": "new"}
+    assert audit.runtime_changes(before, after) == []
+    assert audit.runtime_changes(before, {**after, "client.js": "new"}) == ["client.js"]
+
+
 def test_index_and_commit_are_both_required():
     url = "https://github.com/ChosenEcho/" + REPO
     version = {"version": "0.6.0", "engines": PKG["engines"],

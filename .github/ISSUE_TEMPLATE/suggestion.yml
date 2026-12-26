@@ -1,0 +1,51 @@
+name: 使用建议
+description: 描述想完成的事和当前遇到的困难。
+title: '[建议] '
+body:
+- type: markdown
+  attributes:
+    value: 这是公开反馈。请使用虚构示例，隐去姓名、账号、路径和会话标题。不要上传原件、记忆库、录音、密钥或完整日志。
+- type: dropdown
+  id: product
+  attributes:
+    label: 涉及哪个插件？
+    options:
+    - 一起记忆
+    - 一起阅读
+    - 一起写作
+    - 一起画画
+    - 一起说清
+    - 一起听写
+    - 安装源或系列文档
+    - 多插件配合或不确定
+    multiple: true
+  validations:
+    required: true
+- type: textarea
+  id: goal
+  attributes:
+    label: 你想完成什么？
+    placeholder: 例如 对照两份 PDF 中的一段话。
+  validations:
+    required: true
+- type: textarea
+  id: friction
+  attributes:
+    label: 哪一步不方便？
+    placeholder: 例如 每次切换文件后都要重新找页码。
+  validations:
+    required: true
+- type: textarea
+  id: example
+  attributes:
+    label: 你希望怎样操作？
+    placeholder: 如有想法，可以给一个虚构的例子。
+  validations:
+    required: false
+- type: checkboxes
+  id: redacted
+  attributes:
+    label: 提交前检查
+    options:
+    - label: 已经检查文字和截图，移除了私人内容与凭据。
+      required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 先查常见问题
+    url: https://github.com/ChosenEcho/try-together/blob/main/document/faq.md
+    about: 查看安装、找回作品、模型请求与反馈说明。

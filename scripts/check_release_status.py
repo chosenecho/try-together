@@ -74,7 +74,8 @@ def runtime_changes(before, after):
     # A separate dictation directory and test-only commits do not ship plugin code.
     def metadata(path):
         return (path.startswith(("tests/", "docs/", ".github/", "testkit/"))
-                or path in {"index.json", "README.md", "CHANGELOG.md", "AGENTS.md", "RELEASING.md"}
+                or path in {"index.json", "README.md", "README.en.md", "CHANGELOG.md",
+                            "AGENTS.md", "RELEASING.md"}
                 or path.endswith(".test.mjs"))
     return sorted(p for p in before.keys() | after.keys()
                   if before.get(p) != after.get(p) and not metadata(p))

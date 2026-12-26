@@ -1,0 +1,62 @@
+name: 数据与恢复问题
+description: 文件、记忆、书签、草稿或设置异常。无需提供原件。
+title: '[恢复] '
+body:
+- type: markdown
+  attributes:
+    value: 这是公开反馈。请使用虚构示例，隐去姓名、账号、路径和会话标题。不要上传原件、记忆库、录音、密钥或完整日志。
+- type: dropdown
+  id: product
+  attributes:
+    label: 涉及哪个插件？
+    options:
+    - 一起记忆
+    - 一起阅读
+    - 一起写作
+    - 一起画画
+    - 一起说清
+    - 一起听写
+    - 安装源或系列文档
+    - 多插件配合或不确定
+    multiple: true
+  validations:
+    required: true
+- type: markdown
+  attributes:
+    value: 请先暂停写入，保留现状和备份。不要为了复现再次覆盖文件、清除缓存或重装插件。
+- type: input
+  id: environment
+  attributes:
+    label: 插件版本、DSH 版本与运行环境
+    description: 在已安装插件详情和 DSH 关于页面查看。无法安装时可填目标版本，不清楚可填未知。
+    placeholder: 例如 一起写作 0.6.0，DSH 0.3.0-rc.4，Windows 11 Desktop
+  validations:
+    required: true
+- type: textarea
+  id: before
+  attributes:
+    label: 最后一次正常时做了什么？
+    placeholder: 例如 正常保存一份测试稿后切换工作区。
+  validations:
+    required: true
+- type: textarea
+  id: symptom
+  attributes:
+    label: 现在缺少了什么，哪些还在？
+    placeholder: 用 A、B 代替文件名，不要粘贴真实内容。
+  validations:
+    required: true
+- type: textarea
+  id: actions
+  attributes:
+    label: 已经尝试过哪些操作？
+    placeholder: 可说明是否有副本、恢复提示和其他打开的窗口。无需实际尝试恢复。
+  validations:
+    required: false
+- type: checkboxes
+  id: redacted
+  attributes:
+    label: 提交前检查
+    options:
+    - label: 已经检查文字和截图，移除了私人内容与凭据。
+      required: true
