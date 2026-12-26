@@ -1,6 +1,8 @@
 # AI 开发约定
 
-先读[系列产品需求](document/product-requirements.md)和[开发规范](document/development-guidelines.md)。涉及具体插件时，以该插件仓的 `docs/PRD.md` 界定功能，按 `architecture.md`、`ui-design.md` 和 `testing.md` 核对实现与验收。旧版方案仅供追溯。沿用全局 AGENTS.md 的协作约定。
+正式成员为一起记忆、一起阅读、一起写作、一起画画、一起说清和一起听写。核对[源码与安装身份](README.md#开始使用)时区分仓库名、源码包名和已发布包名。
+
+先从[目录导航](document/README.md)区分现行规则、历史工具与实验。接入原有项目时按[接入说明](document/onboarding.md)核对实际文件名和现有身份。先读[系列产品需求](document/product-requirements.md)和[开发规范](document/development-guidelines.md)。涉及正式插件时，以该插件仓的 `docs/PRD.md` 界定功能，从该仓 `docs/README.md` 查找架构、界面和测试文档，保留文件名大小写。旧版方案仅供追溯。沿用全局 AGENTS.md 的协作约定。
 
 ## 不得擅自扩大职责和任务范围
 
@@ -16,8 +18,8 @@
 ## 保留能力，验证结果
 
 - 优化、重构和 Token 控制不得削弱既有能力。未经明确授权，不得改变工具调用链、顺序、触发条件、时机、节奏、参数、读取范围或失败行为。无法证明等价时，保留原行为并说明差异。
-- 验收覆盖受影响的工具调用、对话操作、界面控制、用户接手和实际结果。前端按[界面规范](document/interface-guidelines.md)在真实 DSH 中核对，未验证项如实记录。
+- 按目标仓的测试文档验证受影响的工具调用、对话操作、界面控制、用户接手和实际结果。常规、合并和发布只要求 L0–L2。真实 DSH 与真实模型完全自选，执行时按[界面规范](document/interface-guidelines.md)记录实际覆盖。
 
 ## 各仓独立
 
-总仓维护系列介绍和共同规范。各插件独立开发、运行、构建、测试、验收和发布，自建测试工具、数据与 CI。仓库间不引入跨仓执行依赖。
+总仓维护系列介绍和共同规范。各插件独立开发、运行、构建、测试、验收和发布，自建测试工具、数据与 CI。仓库间不引入跨仓执行依赖。变更成员或文档链接后，在总仓运行 `python -B -m pytest -q tests -p no:cacheprovider`，无需启动旧联合执行器。

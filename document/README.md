@@ -1,0 +1,36 @@
+# 一起试试 · 文档与目录导航
+
+[系列首页](../README.md) · [维护约定](../AGENTS.md)
+
+## 要改什么
+
+| 问题 | 在哪里维护 |
+| --- | --- |
+| 哪些插件已正式加入，委托和接手有哪些边界 | [系列产品需求](product-requirements.md)定义正式成员与共同职责。[六个正式插件](../README.md#开始使用)可分别查看源码，[安装与升级](../README.md#安装与升级)说明一起说清和一起听写的旧包身份。 |
+| 插件如何独立开发、验证、发布 | [开发规范](development-guidelines.md)规定工程范围。具体命令、候选包和回归基线归各插件仓。 |
+| 交互、文案、语言和无障碍怎么处理 | [界面规范](interface-guidelines.md)定义共同原则。具体操作、状态和失败反馈归插件的界面文档。 |
+| 已有项目怎样并入系列 | [接入已有插件](onboarding.md)说明身份核对、文档映射、测试缺口和改名影响。只有设想时先查[候选方向](candidate-products.md)。 |
+| 哪个版本可安装 | 查[分发索引](https://github.com/ChosenEcho/dsh-plugin-index)对应包的版本和来源提交。源码目录和本地安装状态分别核对。 |
+
+正式插件从目标仓的 `docs/README.md` 进入。改动用户行为时，先核对相关需求和界面状态，再核对实现、覆盖清单与本仓断言。历史报告只回答当时测过什么，不随新版本改写。
+
+## 总仓自检
+
+在仓库根目录使用 Python 3.12，按[工作流](../.github/workflows/test.yml)准备依赖。
+
+```sh
+python -m pip install pytest httpx pyyaml
+python -B -m pytest -q tests -p no:cacheprovider
+```
+
+这条命令验证本仓导航、六个正式成员与仓库、包名的对应关系及准备清单是否重复、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
+
+## 保留的工具与资料
+
+| 位置 | 用途与限制 |
+| --- | --- |
+| [plugins/](../plugins/) | [dsh-make 技能](../plugins/dsh-make/skills/make-an-idea/SKILL.md)和 [dsh-map 原型](../plugins/dsh-map/)保留在原路径。正式成员和可安装版本分别查上表。 |
+| [testkit/](../testkit/) | 旧联合执行器按[配置](../testkit/env.toml)从相邻目录找源码，仍含旧探索项目。直接执行 `testkit/tt.py test` 默认包含 L3，可能启动宿主。 |
+| [tests/](../tests/) | 保留[联合场景](../tests/scenarios/)和[早期样本](../tests/fixtures/)。当前自检会读取场景，删除或迁移前核对测试引用。 |
+| [scripts/](../scripts/) | 旧部署、浏览器探针和模型实验依赖当时的目录与环境，部分命令会改变本机部署。只有复查对应实验时才考虑使用。[连接与排障](../scripts/dsh_lab/README.md)单独维护。 |
+| `results/` | 本仓忽略的本机运行结果。分享证据前去除凭据、个人路径、真实对话、录音和作品。 |
