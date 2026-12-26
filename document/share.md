@@ -30,10 +30,10 @@
 
 [看实机分步演示](https://github.com/ChosenEcho/try-together/blob/main/document/showcase/README.md)，或者[挑一个插件试试](https://github.com/ChosenEcho/try-together)。只想聊那个「读」字，装「一起阅读」就够了。
 
-在 DSH 设置的「实验性插件」里启用「自定义插件索引」，到「插件 → 发现 → 添加索引源」粘贴下面的地址。按中文名搜索，安装并启用后完整重启 DSH。
+在 DSH 左侧「插件」的「实验性插件」中启用「自定义插件索引」，到「插件 → 发现 → 添加索引源」粘贴下面的地址。按中文名搜索，安装后点「立即启用」，按提示重启 DSH。
 
 ```text
-https://chosenecho.github.io/dsh-plugin-index/index.json
+https://chosenecho.github.io/try-together-index/index.json
 ```
 
 「一起听写」仅支持 Windows x64 版 DSH Desktop。语音在本机识别，使用远程模型时，听写整理和澄清可能在你发送消息前把文字交给模型。[查看数据与隐私说明](https://github.com/ChosenEcho/try-together/blob/main/document/privacy.md)。

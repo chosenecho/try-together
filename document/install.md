@@ -14,18 +14,53 @@
 
 ### 添加系列索引
 
-下面以 DSH `0.3.0-rc.4` 的菜单为例。
+下面以 Windows 上的 DSH Desktop `0.3.0-rc.4` 和「一起写作」为例。[45 秒实机分步演示](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/installation/install.mp4) · [打开安装页](https://chosenecho.github.io/try-together-index/) · [让本机 AI 用命令行安装](install-ai.md)
 
-1. 打开「设置 → 实验性插件」（Experimental plugins），启用「自定义插件索引」（Custom plugin indexes）。
-2. 进入「插件 → 发现」（Plugins → Discover），点「添加索引源」（Add index source）。已有其他来源时，打开索引菜单里的「管理索引源」。
-3. 复制下面的整行地址，粘贴到「源地址」并点「添加」。如果提示已经添加过，切换到该索引并刷新即可。
+**1. 开启「发现」**
+
+点左侧「插件」，向下找到「实验性插件」，打开「自定义插件索引」。顶部已有「发现」时跳过这一步。
+
+![侧栏的插件入口和自定义插件索引开关](installation/enable.png)
+
+**2. 添加一起试试**
+
+点顶部「发现 → 添加索引源」。已有其他来源时，从来源菜单进入「管理索引源」。
+
+![发现页的添加索引源按钮](installation/discover.png)
+
+把下面的安装源地址完整复制到「源地址」，点「添加」。如果已添加过，选择已有的一起试试索引并刷新。
 
 ```text
-https://chosenecho.github.io/dsh-plugin-index/index.json
+https://chosenecho.github.io/try-together-index/index.json
 ```
 
-4. 搜索中文插件名，查看来源仓库是否属于 `ChosenEcho`，核对下表中的包名和版本兼容性。点「安装」，确认后在「已安装」中检查已启用。
-5. 保存手头工作，完整退出并重新启动 DSH。Web 用户重启对应的 Harness 服务后刷新页面。若使用多个配置，请回到刚才安装插件的配置。
+![在源地址中粘贴一起试试索引](installation/source.png)
+
+**3. 安装一个插件**
+
+添加后关闭弹窗，确认当前来源是「一起试试」。此时只是载入了清单。找到「一起写作」，点右边的「安装」。
+
+![一起试试的六个插件与各自的安装按钮](installation/list.png)
+
+核对作者、仓库和提交。一起写作的来源应为 `ChosenEcho/write-together`，确认信任再点「安装」。
+
+![一起写作安装确认框](installation/confirm.png)
+
+**4. 立即启用**
+
+点击「立即启用」。如果关掉了弹窗，到「插件 → 已安装」打开相应开关。若宿主要求重启或暂时看不到入口，保存工作后完整退出并重新打开同一配置。Web 用户按需重启对应的服务并刷新页面。
+
+![装好后点击立即启用](installation/finish.png)
+
+**5. 写下第一句话**
+
+回到会话，打开右侧边栏，从「开始」选择「写作」。已有其他标签时，先点「新标签页」。
+
+![右侧边栏里的写作入口](installation/tools.png)
+
+点「新建文稿」并输入一句话。出现「草稿已暂存」说明编辑器可用。要把作品保存到工作区，请点「命名并保存」。
+
+![输入沿河散步后草稿已暂存](installation/draft.png)
 
 ### 如何知道装好了
 

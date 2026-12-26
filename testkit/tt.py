@@ -25,7 +25,7 @@ import runtime  # noqa: E402
 LEVELS = ['L0', 'L1', 'L2', 'L3', 'L4']
 PYTHON_REPOS = {
     'try-together': [sys.executable, '-B', '-m', 'pytest', '-q', 'tests', '-p', 'no:cacheprovider'],
-    'dsh-plugin-index': [sys.executable, '-B', '-m', 'unittest', 'test_sync'],
+    'try-together-index': [sys.executable, '-B', '-m', 'unittest', 'test_sync'],
 }
 SERIES = 'series'  # cross-plugin scenarios in try-together/tests/scenarios
 STATUS_MARK = {'pass': 'PASS', 'fail': 'FAIL', 'unverified': 'SKIP', 'na': 'N/A '}

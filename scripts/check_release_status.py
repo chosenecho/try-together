@@ -13,7 +13,7 @@ import sys
 import tarfile
 import urllib.request
 
-PAGES = "https://chosenecho.github.io/dsh-plugin-index/index.json"
+PAGES = "https://chosenecho.github.io/try-together-index/index.json"
 MEMBERS = {
     "memory-together": "dsh-memory-together",
     "read-together": "dsh-reading-together",
@@ -189,7 +189,7 @@ def workspace_paths(workspace):
         if not (path / ".git").exists() or "origin" not in git(path, "remote").splitlines():
             continue
         repo = re.split(r"[:/]", git(path, "remote", "get-url", "origin"))[-1].removesuffix(".git")
-        if repo in MEMBERS or repo in {"try-together", "dsh-plugin-index"}:
+        if repo in MEMBERS or repo in {"try-together", "try-together-index"}:
             require(repo not in result, "duplicate checkout " + repo)
             result[repo] = path
     return result
@@ -242,6 +242,7 @@ def inspect(repo, entries, paths):
     try:
         if repo in MEMBERS:
             inspect_public(row, entries[MEMBERS[repo]])
+            check_installation_links(content(repo, row["main"], "README.md").decode())
         else:
             row["main"] = api(repo + "/commits/main")["sha"]
     except Exception as exc:
@@ -254,16 +255,26 @@ def inspect(repo, entries, paths):
     return row
 
 
+def check_installation_links(text):
+    require(PAGES in text, "missing current installation source")
+    require("try-together/blob/main/document/install-ai.md" in text, "missing AI guide")
+    require("设置 → 实验性插件" not in text, "obsolete installation path")
+
+
 def audit(paths):
     catalog = json.loads(public(PAGES, 4 * 1024**2))
     entries = {p["name"]: p for p in catalog["plugins"]}
     require(set(entries) == set(MEMBERS.values()) and len(catalog["plugins"]) == len(MEMBERS),
             "wrong plugin set or duplicate entries")
-    require(catalog == json.loads(content("dsh-plugin-index", "main", "index.json")),
+    require(catalog == json.loads(content("try-together-index", "main", "index.json")),
             "Pages differs from index main")
+    site = public(PAGES.removesuffix("index.json"), 1024**2).decode()
+    check_installation_links(site)
+    require("一起试试 · 插件安装源" in site, "wrong installation page")
+
     repos = list(MEMBERS)
     if paths is not None:
-        repos.extend(["try-together", "dsh-plugin-index"])
+        repos.extend(["try-together", "try-together-index"])
     with ThreadPoolExecutor(max_workers=3) as pool:
         return list(pool.map(lambda repo: inspect(repo, entries, paths), repos))
 

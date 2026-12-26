@@ -1,14 +1,31 @@
 # 一起试试 · Try Together
 
-[![一起试试 · 周末读书会实机演示](document/showcase/cover.png)](document/showcase/README.md)
+在 DeepSeek Harness（DSH）里，和 AI 一起读书、写作、画画。说出想法，补充细节，让 AI 记住你的偏好。六个插件都能单独安装。
 
-**有个想法，就一起试试。**　[看六个插件的实机演示](document/showcase/README.md) · [下载 79 秒合辑](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/showcase/together.mp4)
+**[立即安装](https://chosenecho.github.io/try-together-index/)**　[让 AI 安装](document/install-ai.md)　[图文指南](document/install.md)　[选择插件](#开始使用)　[79 秒实机演示](document/showcase/README.md)
 
-在 DeepSeek Harness（DSH）里，你可以一边读 PDF 一边问，和 AI 轮流写一篇文章，或在同一张画布上接着画。想法还没成形时，先说几句，再把需求补清楚。六个插件都能单独使用。
+## 快速安装
 
-[安装指南](document/install.md) · [数据与隐私](document/privacy.md) · [常见问题](document/faq.md) · [反馈问题](https://github.com/ChosenEcho/try-together/issues/new/choose)
+第一次用，推荐先试「一起写作」。已经选好了其他插件？第三步直接换成它就行。
 
-[首次系列发布](document/releases/series-2026-12-27.md) · [分享文案与素材包](document/share.md) · [反馈与维护](document/feedback.md)
+1. 打开左侧「插件」，在「实验性插件」中开启「自定义插件索引」。如果已看到「发现」，直接下一步。
+2. 点「发现 → 添加索引源」，复制下方地址，粘贴到「源地址」并点「添加」。
+
+```text
+https://chosenecho.github.io/try-together-index/index.json
+```
+
+3. 关闭弹窗，在「一起试试」中点「一起写作」旁的「安装」。确认来源是 `ChosenEcho/write-together`，安装后点「立即启用」。
+4. 回到会话，打开右侧边栏，点「写作 → 新建文稿」。输入一句话，看到「草稿已暂存」就可以开始了。
+
+[看 45 秒安装演示](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/installation/install.mp4) · [找不到「发现」](document/faq.md#看不到发现) · [更新或卸载](document/install.md#更新与迁移) · [反馈问题](https://github.com/ChosenEcho/try-together/issues/new/choose)
+
+**也可以交给 AI。** 把下面这段话发给能在本机运行命令的 AI，按需替换插件名。
+
+```text
+请按 https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md
+在本机通过 DSH 命令行安装一起写作，先确认使用的配置，再核对安装来源、版本和启用状态。不要操作图形界面或强制退出程序。
+```
 
 ## 开始使用
 
@@ -21,34 +38,11 @@
 | 说清楚想要什么 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我做一个读书计划」，点「澄清」，按需回答，再检查草稿。 |
 | 把口述变成草稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-local-dictation/main/icon.svg" width="28" height="28" alt=""> [一起听写](https://github.com/ChosenEcho/dsh-local-dictation#readme) | 在 Windows x64 Desktop 按 `Ctrl+M`，按提示准备模型，再开麦。 |
 
-### 安装与升级
+当前正式版支持 DSH `0.3.0-rc.1` 至 `0.3.0-rc.5`。一起听写限 Windows x64 Desktop，首次需下载约 615 MB 模型。听写整理和澄清可能在发送消息前调用会话模型。[数据与隐私](document/privacy.md) · [常见问题](document/faq.md)
 
-1. 在 DSH 设置的「实验性插件」里启用「自定义插件索引」。
-2. 打开「插件 → 发现 → 添加索引源」，复制下面的地址并添加。
-3. 搜索上表中的中文名称，核对来源与兼容范围，安装并启用。完整重启 DSH。
+[![一起试试 · 周末读书会实机演示](document/showcase/cover.png)](document/showcase/README.md)
 
-```text
-https://chosenecho.github.io/dsh-plugin-index/index.json
-```
-
-当前发行版声明支持 DSH `0.3.0-rc.1` 至 `0.3.0-rc.5`。一起听写仅支持 **Windows x64 Desktop**，首次下载语音模型约 615 MB。使用远程模型时，听写整理和澄清可能在你发送聊天消息前把文字交给模型。[先了解哪些内容会发出去](document/privacy.md)。
-
-[找不到「发现」](document/faq.md#看不到发现) · [更新或迁移](document/install.md#更新与迁移) · [停用、卸载和回退](document/install.md#停用与卸载)
-
-<details>
-<summary>已安装旧插件？先核对包名和要备份的内容</summary>
-
-同名包可按[更新步骤](document/install.md#更新与迁移)处理。以下五个包曾更名。请先保存作品并备份，确认新包可用后停用并卸载旧包，再在同一配置中安装新包。不要同时启用新旧两包。
-
-- **一起写作**　旧包 `dsh-writing`。先给未命名草稿取名并保存，备份文稿。
-- **一起阅读**　旧包 `dsh-reading`。保留 PDF 和 `.dsh-reading-bookmarks.json`。
-- **一起画画**　旧包 `dsh-drawing`。先保存 SVG，保留原工作区和本地绘画数据。
-- **一起说清**　旧包 `dsh-clarify`。复制还没发出的草稿，移除旧包和重复的本地副本。
-- **一起听写**　旧包 `dsh-local-dictation`。卸载前先把模型和下载中的文件备份到插件目录以外。
-
-**一起记忆**与旧 `dsh-explore-together` 分开存储。先停用 Explore 并保留原数据。一起记忆不会自动读取、迁移或删除旧记忆。
-
-</details>
+[下载 79 秒合辑](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/showcase/together.mp4) · [首次系列发布](document/releases/series-2026-12-27.md) · [分享文案与素材包](document/share.md) · [反馈与维护](document/feedback.md)
 
 ## 试一次从口述到成稿
 
@@ -62,7 +56,7 @@ https://chosenecho.github.io/dsh-plugin-index/index.json
 
 ## 插件与仓库
 
-下面的包名可用来核对安装身份。每个插件独立发版，具体版本见[正式索引](https://github.com/ChosenEcho/dsh-plugin-index#readme)。
+下面的包名可用来核对安装身份。每个插件独立发版，具体版本见[正式索引](https://github.com/ChosenEcho/try-together-index#readme)。
 
 | 插件 | 仓库 | 源码包名 |
 | --- | --- | --- |

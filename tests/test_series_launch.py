@@ -23,7 +23,7 @@ def test_series_snapshot():
     for title, package, _, repo in rows:
         assert any(line.startswith(f"| {title} · ") and f"/{repo}) | `{package}`" in line
                    for line in home.splitlines())
-    assert "https://chosenecho.github.io/dsh-plugin-index/index.json" in note
+    assert "https://chosenecho.github.io/try-together-index/index.json" in note
     assets = re.findall(rf"/releases/download/{TAG}/([^)]+)", note)
     assert sorted(assets) == [
         "SHA256SUMS.txt", "together.mp4", "try-together-media-2026-12-27.zip", "try-together.png"]

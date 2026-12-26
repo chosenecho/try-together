@@ -7,7 +7,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / ".github/ISSUE_TEMPLATE"
 ISSUES = "https://github.com/ChosenEcho/try-together/issues/new"
-SOURCE = "https://chosenecho.github.io/dsh-plugin-index/index.json"
+SOURCE = "https://chosenecho.github.io/try-together-index/index.json"
 
 
 def read(relative):
@@ -78,3 +78,22 @@ def test_desktop_showcase_covers_all_six_plugins():
             assert data[4:8] == b"ftyp" and b"moov" in data and b"mdat" in data
         if name.endswith(".png"):
             assert data.startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_installation_paths():
+    home = read("README.md")
+    guide = read("document/install.md")
+    ai = read("document/install-ai.md")
+    assert home.index(SOURCE) < home.index("## 开始使用")
+    for page in (home, guide, ai, read("document/faq.md"), read("document/share.md")):
+        assert SOURCE in page
+        assert "设置 → 实验性插件" not in page
+    for title, repo, package in members():
+        assert any(line.startswith("| " + title + " |") and f"`{repo}`" in line
+                   and f"`{package}`" in line for line in ai.splitlines())
+    assert "dsh plugin --profile" in ai and "source.commit" in ai
+    assert "install-ai.md" in home and "install-ai.md" in guide
+    assert "立即启用" in guide and "安装源" in guide
+    assert len(set(re.findall(r"installation/([a-z]+[.]png)", guide))) >= 6
+    movie = (ROOT / "document/installation/install.mp4").read_bytes()
+    assert movie[4:8] == b"ftyp" and b"moov" in movie and b"mdat" in movie

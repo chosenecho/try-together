@@ -17,7 +17,7 @@
 | [数据与恢复问题](https://github.com/ChosenEcho/try-together/issues/new?template=recovery.yml) | 最后一次正常时做了什么，现在哪些内容还在、哪些缺失。可补充已有副本和尝试过的操作，无需重试。 |
 | [使用建议](https://github.com/ChosenEcho/try-together/issues/new?template=suggestion.yml) | 想完成什么，哪一步不方便，希望怎样操作。 |
 
-可多选插件，也可选「安装源或系列文档」或「多插件配合或不确定」。填写环境时，从「插件 → 已安装」的详情和 DSH「关于」页查版本，注明操作系统和 Desktop 或 Web。装不上可填目标版本，不清楚可填「未知」。`series-2026-12-27` 是系列 GitHub Release 标签，插件版本请单独填写。安装问题可先核对[正式索引地址](https://chosenecho.github.io/dsh-plugin-index/index.json)。
+可多选插件，也可选「安装源或系列文档」或「多插件配合或不确定」。填写环境时，从「插件 → 已安装」的详情和 DSH「关于」页查版本，注明操作系统和 Desktop 或 Web。装不上可填目标版本，不清楚可填「未知」。`series-2026-12-27` 是系列 GitHub Release 标签，插件版本请单独填写。安装问题可先核对[正式索引地址](https://chosenecho.github.io/try-together-index/index.json)。
 
 **标题、正文、附件和评论都会公开。** 可用[读书会示例](showcase/README.md)或虚构内容代替原件。错误提示只摘必要几行，去掉姓名、账号、路径和凭据。截图请遮住侧边栏、会话标题和通知。不要上传私人作品、记忆库、录音、完整对话或完整日志。核对后勾选「提交前检查」再提交。无法安全脱敏时请勿公开。
 

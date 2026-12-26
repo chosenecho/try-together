@@ -120,3 +120,11 @@ def test_pages_lag_fails():
             patch.object(audit, "content", return_value=b"{}"):
         with pytest.raises(ValueError, match="Pages"):
             audit.audit(None)
+
+
+def test_installation_entry_points():
+    links = audit.PAGES + " https://github.com/ChosenEcho/try-together/blob/main/document/install-ai.md"
+    audit.check_installation_links(links)
+    for bad in (links.replace(audit.PAGES, ""), audit.PAGES, links + " 设置 → 实验性插件"):
+        with pytest.raises(ValueError):
+            audit.check_installation_links(bad)

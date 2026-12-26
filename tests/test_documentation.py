@@ -34,9 +34,8 @@ def test_member_directory():
 
 
 def test_package_migration():
-    home = read(ROOT / "README.md")
     rows = member_rows()
-    upgrades = home.split("### 安装与升级\n", 1)[1].split("\n## ", 1)[0]
+    upgrades = read(DOCS / "install.md").split("## 更新与迁移\n", 1)[1].split("\n## 停用与卸载", 1)[0]
     pending = read(DOCS / "onboarding.md").split("## 当前准备范围\n", 1)[1].split("\n## ", 1)[0]
     members = {name: (repo, package) for name, repo, package in rows}
     for name, repo, package in [
