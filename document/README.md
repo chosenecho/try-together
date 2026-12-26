@@ -6,6 +6,8 @@
 
 [实机演示与示例文件](showcase/README.md) · [安装、升级与卸载](install.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
 
+[首次系列发布](releases/series-2026-12-27.md) · [分享文案与演示素材](share.md) · [反馈与维护](feedback.md)
+
 ## 要改什么
 
 | 问题 | 在哪里维护 |
@@ -20,6 +22,10 @@
 正式插件从目标仓的 `docs/README.md` 进入。改动用户行为时，先核对相关需求和界面状态，再核对实现、覆盖清单与本仓断言。历史报告只回答当时测过什么，不随新版本改写。
 
 [发布状态检查](release-status.md)逐个对照线上发行包、CI、索引及可选本地工作树。日常总仓自检仍可离线完成。
+
+## 制作离线素材包
+
+在总仓根目录运行 `python -B scripts/build_media_kit.py media.zip`，目标文件须不存在。解压后打开 `index.html`，检查七段视频、原图、示例和分享文案。首次发布的素材请从对应标签构建，更新演示时同步维护[素材清单](../scripts/build_media_kit.py)与[离线页面模板](media/gallery.html)。
 
 ## 总仓自检
 

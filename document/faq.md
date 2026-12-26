@@ -52,6 +52,8 @@ https://chosenecho.github.io/dsh-plugin-index/index.json
 
 ## 如何反馈问题
 
+[反馈与维护](feedback.md)介绍了如何保护数据、补充线索和跟进处理进度。
+
 先[搜索已有反馈](https://github.com/ChosenEcho/try-together/issues)，找到相同现象时可以补充复现步骤。否则[选择反馈类型](https://github.com/ChosenEcho/try-together/issues/new/choose)。提交 GitHub Issue 需要登录，内容会公开显示。
 
 | 遇到的情况 | 选择表单 |

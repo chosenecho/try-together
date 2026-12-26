@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周末读书会 · 一起试试</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1060px;margin:auto;padding:4vw;color:#173c33;background:#faf9f3;font:16px/1.7 system-ui,sans-serif}
+header,main{display:grid;gap:24px;grid-template-columns:1fr 1fr}
+header{align-items:center;grid-template-columns:2fr 3fr}
+h1,h2{margin:0;line-height:1.3;letter-spacing:.03em}
+h1{font-size:clamp(2rem,4vw,3rem)}
+p{margin:.6em 0}a{color:#066959;text-underline-offset:.24em}
+video{display:block;width:100%;min-width:0;aspect-ratio:16/9;background:#192520;border-radius:10px}
+article{padding:20px 0;min-width:0;border-top:1px solid #bacec1}
+aside{padding:16px 22px;background:#e9f1e8;margin:28px 0;border-radius:12px}
+@media(max-width:740px){header,main{grid-template-columns:1fr;gap:10px}body{padding:6vw}}
+</style>
+<header>
+<div>
+<b>一起试试　/　Try Together</b>
+<h1>周末读书会</h1>
+<p>河水把一座桥，慢慢读成了两座。<br>和 AI 一起读、一起写、一起画。</p>
+<a href="showcase/together.mp4">合辑 79 秒</a> · <a href="showcase/cover.png">视频封面</a>
+</div>
+<video controls playsinline preload="none" aria-label="周末读书会合辑" poster="showcase/cover.png" src="showcase/together.mp4"></video>
+</header>
+<aside>
+<p>示例作品　<a href="showcase/riverside.pdf">共读 PDF</a> · <a href="showcase/riverside.txt">短文 TXT</a> · <a href="showcase/riverside.svg">插图 SVG</a></p>
+<p>分享素材　<a href="try-together.png">系列封面</a> · <a href="share.md">中英文文案与配音稿</a></p>
+<p>短片为带字幕的无声实机截图演示，对话和工具指令由脚本提供。听写使用合成语音和本机转写。各插件独立运行，演示时长不代表模型响应速度。</p>
+</aside>
+<main>
+<!-- chapters -->
+</main>
+<footer>在线访问　<a href="https://github.com/ChosenEcho/try-together">系列首页</a> · <a href="https://github.com/ChosenEcho/try-together/blob/main/document/install.md">安装指南</a> · <a href="https://github.com/ChosenEcho/try-together/issues/new/choose">反馈问题</a></footer>
+</html>

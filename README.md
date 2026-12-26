@@ -8,6 +8,8 @@
 
 [安装指南](document/install.md) · [数据与隐私](document/privacy.md) · [常见问题](document/faq.md) · [反馈问题](https://github.com/ChosenEcho/try-together/issues/new/choose)
 
+[首次系列发布](document/releases/series-2026-12-27.md) · [分享文案与素材包](document/share.md) · [反馈与维护](document/feedback.md)
+
 ## 开始使用
 
 | 想做什么 | 选哪个插件 | 装好后试一下 |
