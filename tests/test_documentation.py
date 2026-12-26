@@ -33,7 +33,7 @@ def test_member_directory():
     assert len(names) == 6
 
 
-def test_input_package_migration():
+def test_package_migration():
     home = read(ROOT / "README.md")
     rows = member_rows()
     upgrades = home.split("### 安装与升级\n", 1)[1].split("\n## ", 1)[0]
@@ -49,6 +49,9 @@ def test_input_package_migration():
         assert any(name.split(" · ")[0] in line and f"`{repo}`" in line
                    for line in upgrades.splitlines())
 
+    for name, old in [("一起写作", "dsh-writing"), ("一起阅读", "dsh-reading"),
+                      ("一起画画", "dsh-drawing"), ("一起记忆", "dsh-explore-together")]:
+        assert any(name in line and f"`{old}`" in line for line in upgrades.splitlines())
     for name, repo, package in rows:
         assert name.split(" · ")[0] not in pending
         assert repo.split("](")[1][:-1] not in pending

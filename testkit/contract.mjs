@@ -52,8 +52,9 @@ for (const entry of entries) {
   catch (error) { fail(`${entry}: apply(ctx) threw: ${error.message}`) }
 }
 
-if (['dsh-writing','dsh-drawing','dsh-reading'].includes(pkg.name)) {
-  const rules = sections.filter(s => s.name === pkg.name + '-guidance')
+const domain = pkg.name.replace(/-together$/, '')
+if (['dsh-writing','dsh-drawing','dsh-reading'].includes(domain)) {
+  const rules = sections.filter(s => s.name === domain + '-guidance')
   if (rules.length !== 1 || rules[0].complete || !rules[0].text) fail('missing or invalid domain guidance')
 }
 const names = new Set()
@@ -94,4 +95,4 @@ const result = {plugin: pkg.name, pass: failures.length === 0, failures,
   sections: sections.map(s => s.name),
   tools: tools.map(t => t?.name), routes: routes.map(r => r.path), contexts: contexts.map(c => c?.name)}
 console.log(JSON.stringify(result))
-process.exit(result.pass ? 0 : 1)
+process.exitCode = result.pass ? 0 : 1
