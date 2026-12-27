@@ -8,13 +8,13 @@
 
 六个插件可以分别安装。建议先选一个，在不含私人资料的工作区里试用。第三方插件会在你的权限下运行，添加前请核对来源。
 
-- **版本**　当前系列发行包支持 DeepSeek Harness（DSH）`0.3.0-rc.1` 到 `0.3.0-rc.5`。安装其他版本前，查看插件详情中的兼容范围。自行部署 Web 时使用 Node.js 24 或更高版本。桌面用户从界面安装即可。
+- **版本**　当前六个正式包仅支持 DeepSeek Harness（DSH）`0.4.0-rc.1`。核对插件详情中的宿主要求和本机完整版本号，包括 `rc` 后的数字。自行部署 Web 时使用 Node.js 24 或更高版本。
 - **一起听写**　只支持 Windows x64 Desktop。准备约 615 MB 的语音模型下载，下载和校验完成后再次启动才会开麦。使用远程会话模型时，请先看[文字整理会发送什么](privacy.md#一起听写)。
 - **一起画画**　在运行 DSH 的机器上需要可用的 Chrome、Edge 或 Chromium 来生成画布预览。
 
 ### 添加系列索引
 
-下面以 Windows 上的 DSH Desktop `0.3.0-rc.4` 和「一起写作」为例。[45 秒实机分步演示](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/installation/install.mp4) · [打开安装页](https://chosenecho.github.io/try-together-index/) · [让本机 AI 用命令行安装](install-ai.md)
+下面以「一起写作」为例。截图和视频录自 Windows 上的 DSH Desktop `0.3.0-rc.4`，仅示意操作位置。[45 秒实机分步演示](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/installation/install.mp4) · [打开安装页](https://chosenecho.github.io/try-together-index/) · [让本机 AI 用命令行安装](install-ai.md)
 
 **1. 开启「发现」**
 
@@ -114,10 +114,12 @@ https://chosenecho.github.io/try-together-index/index.json
 
 ## Web 命令行
 
-只在运行 DSH 的机器上操作。以下示例针对名为 `web` 的配置，使用一起阅读的固定标签。先核对配置名称和是否已经安装。通过界面安装过的用户无需重复执行。
+只在运行 DSH 的机器上操作。先核对配置名称和是否已经安装。通过界面安装过的用户无需重复执行。
+
+以 `web` 配置安装一起阅读为例。在[正式索引](https://chosenecho.github.io/try-together-index/index.json)找到 `dsh-reading-together`，确认 `versions[0].engines.dsh` 与 `dsh --version` 一致。把下方的 `<source.commit>` 替换为该版本 `source.commit` 的完整提交号。
 
 ```sh
-dsh plugin --profile web add "github:ChosenEcho/read-together#v0.5.0"
+dsh plugin --profile web add "github:ChosenEcho/read-together#<source.commit>"
 ```
 
 只有在已经备份、决定卸载时才执行下面的命令。若提示必须停止配置，先关闭对应的服务。

@@ -6,7 +6,7 @@
 
 ## 快速安装
 
-第一次用，推荐先试「一起写作」。已经选好了其他插件？第三步直接换成它就行。
+先核对[当前支持的 DSH 版本](document/install.md#首次安装)。下面以「一起写作」为例，第三步可换成其他插件。
 
 1. 打开左侧「插件」，在「实验性插件」中开启「自定义插件索引」。如果已看到「发现」，直接下一步。
 2. 点「发现 → 添加索引源」，复制下方地址，粘贴到「源地址」并点「添加」。
@@ -38,7 +38,7 @@ https://chosenecho.github.io/try-together-index/index.json
 | 说清楚想要什么 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我做一个读书计划」，点「澄清」，按需回答，再检查草稿。 |
 | 把口述变成草稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-local-dictation/main/icon.svg" width="28" height="28" alt=""> [一起听写](https://github.com/ChosenEcho/dsh-local-dictation#readme) | 在 Windows x64 Desktop 按 `Ctrl+M`，按提示准备模型，再开麦。 |
 
-当前正式版支持 DSH `0.3.0-rc.1` 至 `0.3.0-rc.5`。一起听写限 Windows x64 Desktop，首次需下载约 615 MB 模型。听写整理和澄清可能在发送消息前调用会话模型。[数据与隐私](document/privacy.md) · [常见问题](document/faq.md)
+一起听写限 Windows x64 Desktop，首次需下载约 615 MB 模型。听写整理和澄清可能在发送消息前调用会话模型。[数据与隐私](document/privacy.md) · [常见问题](document/faq.md)
 
 [![一起试试 · 周末读书会实机演示](document/showcase/cover.png)](document/showcase/README.md)
 
@@ -56,7 +56,7 @@ https://chosenecho.github.io/try-together-index/index.json
 
 ## 插件与仓库
 
-下面的包名可用来核对安装身份。每个插件独立发版，具体版本见[正式索引](https://github.com/ChosenEcho/try-together-index#readme)。
+下面的包名可用来核对安装身份。每个插件独立发版，具体版本见[正式索引](https://chosenecho.github.io/try-together-index/index.json)。
 
 | 插件 | 仓库 | 源码包名 |
 | --- | --- | --- |

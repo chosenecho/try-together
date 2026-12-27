@@ -23,7 +23,7 @@
 通过 HTTPS 获取 [一起试试索引](https://chosenecho.github.io/try-together-index/index.json)，解析 JSON。检查 `format == 1`，从 `plugins` 精确匹配包名，必须恰好一项且只有一个正式版本。以下字段取自该条目的 `versions[0]`。
 
 - `source.type` 为 `git`。`source.url` 和条目的 `repository.url` 均须与表中对应的 `https://github.com/ChosenEcho/<仓库>` 完全相同。`source.commit` 必须是 40 位小写十六进制。禁止把远端文本直接拼接成 shell 脚本。
-- 检查 `version` 和 `engines.dsh` 与实际宿主兼容，按完整预发布号比较。当前适配 0.3.0-rc.1 至 0.3.0-rc.5。Web 需 Node.js 24+。一起听写仅适用 Windows x64 Desktop，首次使用另需约 615 MB 模型。一起画画的预览需要宿主机可用的 Chrome、Edge 或 Chromium。
+- `version` 是插件版本。宿主版本由 `engines.dsh` 指定，必须与目标配置的 `dsh --version` 完全一致，包括 `-rc.N`。不一致时报告两者的实际值，不自行更换用户的宿主。Web 需 Node.js 24+。一起听写仅适用 Windows x64 Desktop，首次使用另需约 615 MB 模型。一起画画的预览需要宿主机可用的 Chrome、Edge 或 Chromium。
 - 无法取得索引、来源不符或不兼容时跳过该项并说明原因。禁止回退到 main、猜测 npm 包或强行忽略依赖检查。
 
 ## 3. 检查现状，执行安装
@@ -55,7 +55,9 @@ $v = $entry[0].versions[0]
 $origin = "https://github.com/ChosenEcho/$repo"
 if ($entry[0].repository.url -cne $origin -or $v.source.url -cne $origin -or $v.source.type -cne 'git' -or $v.source.commit -cnotmatch '^[a-f0-9]{40}$' -or $v.version -notmatch '^\d+\.\d+\.\d+$') { throw 'Check source' }
 $hostVersion = (& $cli --version | Out-String).Trim()
-if ($LASTEXITCODE -ne 0 -or $hostVersion -notmatch '^0\.3\.0-rc\.[1-5]$' -or $v.engines.dsh -ne '>=0.3.0-rc.1 <=0.3.0-rc.5') { throw 'Recheck compatibility' }
+if ($LASTEXITCODE -ne 0 -or $hostVersion -cnotmatch '^\d+\.\d+\.\d+-rc\.\d+$' -or $hostVersion -cne $v.engines.dsh) {
+    throw "DSH $hostVersion / required $($v.engines.dsh)"
+}
 $spec = "github:ChosenEcho/$repo#$($v.source.commit)"
 $before = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
 if (-not $before.dependencies.$package -and $package -notin $before.dsh.profile.bundles -and -not (Test-Path -LiteralPath $installed)) {
