@@ -1,4 +1,5 @@
 """Guard the public entry points without installing adjacent plugins."""
+import json
 import re
 from pathlib import Path
 
@@ -7,7 +8,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 FORMS = ROOT / ".github/ISSUE_TEMPLATE"
 ISSUES = "https://github.com/ChosenEcho/try-together/issues/new"
-SOURCE = "https://chosenecho.github.io/try-together-index/index.json"
+SOURCE = "https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json"
 
 
 def read(relative):
@@ -24,18 +25,13 @@ def members():
 
 def test_installation_and_privacy_cover_current_members():
     home = read("README.md")
-    guide = read("document/install.md")
     privacy = read("document/privacy.md")
-    for slug in ("install", "privacy", "faq"):
+    for slug in ("privacy", "faq"):
         assert f"](document/{slug}.md)" in home
-    for text in (home, guide, read("document/faq.md")):
-        assert SOURCE in text and ISSUES + "/choose" in text
-    for name, repo, package in members():
+    for name, repo, _ in members():
         link = f"[{name}](https://github.com/ChosenEcho/{repo}#readme)"
-        assert link in home and f"{link} | `{package}`" in guide
+        assert link in home
         assert f"## {name}\n" in privacy
-    for old in ("writing", "reading", "drawing", "clarify", "local-dictation", "explore-together"):
-        assert f"`dsh-{old}`" in guide
 
 
 def test_forms_match_faq_and_never_require_file_uploads():
@@ -82,18 +78,12 @@ def test_desktop_showcase_covers_all_six_plugins():
 
 def test_installation_paths():
     home = read("README.md")
-    guide = read("document/install.md")
     ai = read("document/install-ai.md")
-    assert home.index(SOURCE) < home.index("## 开始使用")
-    for page in (home, guide, ai, read("document/faq.md"), read("document/share.md")):
-        assert SOURCE in page
-        assert "设置 → 实验性插件" not in page
-    for title, repo, package in members():
-        assert any(line.startswith("| " + title + " |") and f"`{repo}`" in line
-                   and f"`{package}`" in line for line in ai.splitlines())
-    assert "dsh plugin --profile" in ai and "source.commit" in ai
-    assert "install-ai.md" in home and "install-ai.md" in guide
-    assert "立即启用" in guide and "安装源" in guide
-    assert len(set(re.findall(r"installation/([a-z]+[.]png)", guide))) >= 6
-    movie = (ROOT / "document/installation/install.mp4").read_bytes()
-    assert movie[4:8] == b"ftyp" and b"moov" in movie and b"mdat" in movie
+    prompt = home.split("## 开始使用")[0]
+    assert "https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md" in prompt
+    assert SOURCE in ai and "dsh plugin --profile" in ai and "source.commit" in ai
+    assert not (ROOT / "document/install.md").exists()
+    assert not (ROOT / "document/installation").exists()
+    entries = json.loads(read("index.json"))["plugins"]
+    assert sorted((p["title"]["zh"], p["repository"]["url"].split("/")[-1], p["name"])
+                  for p in entries) == sorted(members())

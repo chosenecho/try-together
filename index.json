@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/write-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/write-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.7.0",
+          "publishTimestamp": 1798382037,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/write-together",
+            "commit": "d6b8a886ab612f0178359b7399a451874e8c0d28"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.1"
+          }
+        }
+      ],
+      "description": {
+        "zh": "请 AI 起草文章，或选中一段让它润色。你可以直接编辑正文，也能单独撤销 AI 的修改。",
+        "en": "Ask AI for a first draft or select a passage to polish. Edit the text yourself and undo AI changes separately."
+      },
+      "title": {
+        "zh": "一起写作",
+        "en": "Write Together"
+      },
+      "name": "dsh-writing-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/write-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/read-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/read-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.6.0",
+          "publishTimestamp": 1798382037,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/read-together",
+            "commit": "fd4039ee15d1c37649d66b7a47078ae700a50da9"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.1"
+          }
+        }
+      ],
+      "description": {
+        "zh": "与 AI 一起读 PDF。选中原文就能引用、提问或翻译，读到重要的地方可以加书签。",
+        "en": "Read PDFs with AI. Select a passage to quote it, ask a question, or translate it. Bookmark pages to revisit later."
+      },
+      "title": {
+        "zh": "一起阅读",
+        "en": "Read Together"
+      },
+      "name": "dsh-reading-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/read-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/draw-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/draw-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.6.0",
+          "publishTimestamp": 1798382037,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/draw-together",
+            "commit": "c31840884b550b55337aec630cd1ddb8c4f165ca"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.1"
+          }
+        }
+      ],
+      "description": {
+        "zh": "画几笔标出位置，让 AI 接着画。在同一张画布上继续修改、撤销或重做。",
+        "en": "Sketch where you want something and let AI draw it. Keep editing on the same canvas, with undo and redo."
+      },
+      "title": {
+        "zh": "一起画画",
+        "en": "Draw Together"
+      },
+      "name": "dsh-drawing-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/draw-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/memory-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/memory-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1798382037,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/memory-together",
+            "commit": "f2a443fa7bae867f6f92bf7f8ff3c7dcedbb6b89"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.1"
+          }
+        }
+      ],
+      "description": {
+        "zh": "让 AI 记住你的偏好和项目进展，换个对话也能接着聊。你可以随时查看、纠正或删除记忆。",
+        "en": "Keep track of preferences and projects across chats. Review, correct, or delete memories at any time."
+      },
+      "title": {
+        "zh": "一起记忆",
+        "en": "Memory Together"
+      },
+      "name": "dsh-memory-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/memory-together/main/icons/icon.png"
+    },
+    {
+      "name": "dsh-voice-input-together",
+      "title": {
+        "de": "Gemeinsam diktieren",
+        "en": "Dictate Together",
+        "es": "Dictar juntos",
+        "fr": "Dicter ensemble",
+        "ja": "一緒に音声入力",
+        "pt": "Ditar juntos",
+        "ru": "Диктуем вместе",
+        "zh": "一起听写"
+      },
+      "description": {
+        "de": "Diktiere auf Chinesisch oder Englisch. Nach dem Stoppen überarbeitet das Chatmodell den Text.",
+        "en": "Dictate in Chinese or English. Your chat model cleans up the text when you stop.",
+        "es": "Dicta en chino o inglés. Al parar, el modelo del chat revisa el texto.",
+        "fr": "Dictez en chinois ou en anglais. À l’arrêt, le modèle de la conversation révise le texte.",
+        "ja": "中国語と英語をリアルタイムで文字起こしし、停止後に会話モデルが文章を整えます。",
+        "pt": "Dite em chinês ou inglês. Ao parar, o modelo da conversa revisa o texto.",
+        "ru": "Диктуйте на китайском или английском. После остановки модель чата отредактирует текст.",
+        "zh": "中英文实时转写，结束听写后自动整理。"
+      },
+      "author": "ChosenEcho",
+      "homepage": "https://github.com/ChosenEcho/dsh-local-dictation#readme",
+      "repository": {
+        "url": "https://github.com/ChosenEcho/dsh-local-dictation"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGZpbGw9IiM5OENERUUiIGQ9Ik0xMiAxNGExMiAxMiAwIDAgMSAyNCAwdjZhMTIgMTIgMCAwIDEtMjQgMFoiLz48cGF0aCBmaWxsPSIjQzJFOUZEIiBkPSJNMTIgMTRhMTIgMTIgMCAwIDEgMjEuNi03LjJMMTIgMjFaIi8+PHBhdGggZmlsbD0iIzU5QTZEOSIgZD0iTTE2LjggMjkuNiAzNiAxM3Y3YTEyIDEyIDAgMCAxLTE5LjIgOS42WiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBFNDg3QiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMTggMTR2Nm02LTExdjE2bTYtMTJ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxODZFRSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNSAyMGExOSAxOSAwIDAgMCAzOCAwTTI0IDM5djVNMTYgNDRoMTYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMzOUFFRjMiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTUgMjBxMCA2LjUgNC41IDEyIi8+PC9zdmc+",
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1798385218,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/dsh-local-dictation",
+            "commit": "4258f8bd88335d231213eff75019a84cde95872d"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-clarify-together",
+      "title": {
+        "de": "Gemeinsam klären",
+        "en": "Clarify Together",
+        "es": "Aclarar juntos",
+        "fr": "Clarifier ensemble",
+        "ja": "一緒に明確化",
+        "pt": "Esclarecer juntos",
+        "ru": "Уточняем вместе",
+        "zh": "一起说清"
+      },
+      "description": {
+        "de": "Beantworte ein paar Fragen, um fehlende Details zu ergänzen. Prüfe den Entwurf und sende ihn, wenn du bereit bist.",
+        "en": "Answer a few questions about missing details. Review the revised draft and send it when you’re ready.",
+        "es": "Responde a unas preguntas para completar los detalles que faltan. Revisa el borrador y envíalo cuando quieras.",
+        "fr": "Répondez à quelques questions pour préciser votre demande. Relisez le brouillon avant de l’envoyer.",
+        "ja": "送信前にいくつかの質問に答えて、下書きに必要な情報を補います。内容を確認してから自分で送信できます。",
+        "pt": "Responda a algumas perguntas para completar os detalhes que faltam. Revise o rascunho e envie quando quiser.",
+        "ru": "Ответьте на несколько вопросов, чтобы уточнить детали. Проверьте дополненный черновик и отправьте его сами.",
+        "zh": "回答几个关键问题，把确认的细节补进草稿。检查后由你发送。"
+      },
+      "author": "ChosenEcho",
+      "homepage": "https://github.com/ChosenEcho/dsh-clarify#readme",
+      "repository": {
+        "url": "https://github.com/ChosenEcho/dsh-clarify"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxODZFRSIgc3Ryb2tlLXdpZHRoPSIzLjgiIGQ9Ik0xNCAzMiA3IDM4di05UTMgMjcgMyAyMVYxM3EwLTggOS04aDE4cTggMCA4IDh2MS41Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzlBRUYzIiBzdHJva2Utd2lkdGg9IjMuMyIgZD0iTTExIDEzLjdoMTZNMTEgMjFoNSIvPjxwYXRoIGZpbGw9IiMxMDkwNUUiIGQ9Ik0yNiAxOWgxMnE4IDAgOCA4djVxMCA1LTUgN3Y2bC04LTVoLTdxLTggMC04LTh2LTVxMC04IDgtOFoiLz48cGF0aCBmaWxsPSIjNjhEOTk5IiBkPSJNMjYgMTloNkwxOCAzM3YtNnEwLTggOC04WiIvPjxwYXRoIGZpbGw9IiMwODg0NjUiIGQ9Ik0zMyA0MCA0MSAzM3YxMloiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNFREZGRkYiIHN0cm9rZS13aWR0aD0iMy42IiBkPSJtMjUuNSAyOS4zIDQuNSA0LjUgOS05Ii8+PC9zdmc+",
+      "versions": [
+        {
+          "version": "2.1.0",
+          "publishTimestamp": 1798385218,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/dsh-clarify",
+            "commit": "38e9f8ee0d83de2044e39bc245461200133ac4e8"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ],
+  "title": {
+    "zh": "一起试试",
+    "en": "Try Together"
+  }
+}

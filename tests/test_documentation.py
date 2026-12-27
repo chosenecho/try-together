@@ -1,6 +1,7 @@
 """Repository-local navigation checks. No sibling checkouts or network access."""
 from pathlib import Path
 import re
+import json
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,7 @@ def test_member_directory():
 
 def test_package_migration():
     rows = member_rows()
-    upgrades = read(DOCS / "install.md").split("## 更新与迁移\n", 1)[1].split("\n## 停用与卸载", 1)[0]
+    registry = json.loads(read(ROOT / "scripts/index/registry.json"))
     pending = read(DOCS / "onboarding.md").split("## 当前准备范围\n", 1)[1].split("\n## ", 1)[0]
     members = {name: (repo, package) for name, repo, package in rows}
     for name, repo, package in [
@@ -45,13 +46,8 @@ def test_package_migration():
         assert members[name] == (f"[{repo}](https://github.com/ChosenEcho/{repo})", f"`{package}`")
 
         assert f"`{repo}`" not in pending
-        assert any(name.split(" · ")[0] in line and f"`{repo}`" in line
-                   for line in upgrades.splitlines())
-
-    for name, old in [("一起写作", "dsh-writing"), ("一起阅读", "dsh-reading"),
-                      ("一起画画", "dsh-drawing"), ("一起记忆", "dsh-explore-together")]:
-        assert any(name in line and f"`{old}`" in line for line in upgrades.splitlines())
     for name, repo, package in rows:
+        assert registry[package.strip("`")]["repo"] == repo.split("](")[0][1:]
         assert name.split(" · ")[0] not in pending
         assert repo.split("](")[1][:-1] not in pending
         assert package not in pending

@@ -1,6 +1,6 @@
 # 周末读书会 · 六个插件实机演示
 
-[系列首页](../../README.md) · [安装指南](../install.md) · [数据与隐私](../privacy.md) · [下载 79 秒合辑](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/showcase/together.mp4)
+[系列首页](../../README.md) · [AI 安装指引](../install-ai.md) · [数据与隐私](../privacy.md) · [下载 79 秒合辑](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/showcase/together.mp4)
 
 ![一起试试，周末读书会](cover.png)
 

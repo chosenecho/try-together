@@ -158,17 +158,17 @@ def test_local_dirty_divergent_and_stale_report(tmp_path):
     assert len(row["issues"]) == 4
 
 
-def test_pages_lag_fails():
+def test_public_index_lag_fails():
     plugins = [dict(name=name) for name in audit.MEMBERS.values()]
     with patch.object(audit, "public", return_value=json.dumps({"plugins": plugins}).encode()), \
             patch.object(audit, "content", return_value=b"{}"):
-        with pytest.raises(ValueError, match="Pages"):
+        with pytest.raises(ValueError, match="Public index"):
             audit.audit(None)
 
 
 def test_installation_entry_points():
-    links = audit.PAGES + " https://github.com/ChosenEcho/try-together/blob/main/document/install-ai.md"
+    links = "https://github.com/ChosenEcho/try-together/blob/main/document/install-ai.md"
     audit.check_installation_links(links)
-    for bad in (links.replace(audit.PAGES, ""), audit.PAGES, links + " 设置 → 实验性插件"):
+    for bad in ("", audit.INDEX_URL, links + " 添加索引源"):
         with pytest.raises(ValueError):
             audit.check_installation_links(bad)

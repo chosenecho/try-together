@@ -16,7 +16,7 @@ from xml.etree import ElementTree
 
 from PIL import Image
 
-PAGES = "https://chosenecho.github.io/try-together-index/index.json"
+INDEX_URL = "https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json"
 MEMBERS = {
     "memory-together": "dsh-memory-together",
     "read-together": "dsh-reading-together",
@@ -225,7 +225,7 @@ def workspace_paths(workspace):
         if not (path / ".git").exists() or "origin" not in git(path, "remote").splitlines():
             continue
         repo = re.split(r"[:/]", git(path, "remote", "get-url", "origin"))[-1].removesuffix(".git")
-        if repo in MEMBERS or repo in {"try-together", "try-together-index"}:
+        if repo in MEMBERS or repo == "try-together":
             require(repo not in result, "duplicate checkout " + repo)
             result[repo] = path
     return result
@@ -292,25 +292,23 @@ def inspect(repo, entries, paths):
 
 
 def check_installation_links(text):
-    require(PAGES in text, "missing current installation source")
-    require("try-together/blob/main/document/install-ai.md" in text, "missing AI guide")
-    require("设置 → 实验性插件" not in text, "obsolete installation path")
+    require("https://github.com/ChosenEcho/try-together/blob/main/document/install-ai.md" in text, "missing AI guide")
+    require("添加索引源" not in text, "obsolete installation path")
 
 
 def audit(paths):
-    catalog = json.loads(public(PAGES, 4 * 1024**2))
+    catalog = json.loads(public(INDEX_URL, 4 * 1024**2))
     entries = {p["name"]: p for p in catalog["plugins"]}
     require(set(entries) == set(MEMBERS.values()) and len(catalog["plugins"]) == len(MEMBERS),
             "wrong plugin set or duplicate entries")
-    require(catalog == json.loads(content("try-together-index", "main", "index.json")),
-            "Pages differs from index main")
-    site = public(PAGES.removesuffix("index.json"), 1024**2).decode()
-    check_installation_links(site)
-    require("一起试试 · 插件安装源" in site, "wrong installation page")
+    require(catalog == json.loads(content("try-together", "main", "index.json")),
+            "Public index differs from try-together main")
+    require(INDEX_URL in content("try-together", "main", "document/install-ai.md").decode(),
+            "AI guide is missing the current installation source")
 
     repos = list(MEMBERS)
     if paths is not None:
-        repos.extend(["try-together", "try-together-index"])
+        repos.append("try-together")
     with ThreadPoolExecutor(max_workers=3) as pool:
         return list(pool.map(lambda repo: inspect(repo, entries, paths), repos))
 

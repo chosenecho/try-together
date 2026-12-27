@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow
-      - name: Compare published packages with tags, CI and Pages
+      - name: Compare published packages with tags, CI and index.json
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -B scripts/check_release_status.py

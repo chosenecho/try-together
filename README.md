@@ -2,29 +2,12 @@
 
 在 DeepSeek Harness（DSH）里，和 AI 一起读书、写作、画画。说出想法，补充细节，让 AI 记住你的偏好。六个插件都能单独安装。
 
-**[立即安装](https://chosenecho.github.io/try-together-index/)**　[让 AI 安装](document/install-ai.md)　[图文指南](document/install.md)　[选择插件](#开始使用)　[79 秒实机演示](document/showcase/README.md)
+## 安装
 
-## 快速安装
-
-先核对[当前支持的 DSH 版本](document/install.md#首次安装)。下面以「一起写作」为例，第三步可换成其他插件。
-
-1. 打开左侧「插件」，在「实验性插件」中开启「自定义插件索引」。如果已看到「发现」，直接下一步。
-2. 点「发现 → 添加索引源」，复制下方地址，粘贴到「源地址」并点「添加」。
+把下面这句话发给能在本机运行命令的 AI，按需替换插件名。
 
 ```text
-https://chosenecho.github.io/try-together-index/index.json
-```
-
-3. 关闭弹窗，在「一起试试」中点「一起写作」旁的「安装」。确认来源是 `ChosenEcho/write-together`，安装后点「立即启用」。
-4. 回到会话，打开右侧边栏，点「写作 → 新建文稿」。输入一句话，看到「草稿已暂存」就可以开始了。
-
-[看 45 秒安装演示](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/installation/install.mp4) · [找不到「发现」](document/faq.md#看不到发现) · [更新或卸载](document/install.md#更新与迁移) · [反馈问题](https://github.com/ChosenEcho/try-together/issues/new/choose)
-
-**也可以交给 AI。** 把下面这段话发给能在本机运行命令的 AI，按需替换插件名。
-
-```text
-请按 https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md
-在本机通过 DSH 命令行安装一起写作，先确认使用的配置，再核对安装来源、版本和启用状态。不要操作图形界面或强制退出程序。
+请按 https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md 帮我安装「一起写作」。
 ```
 
 ## 开始使用
@@ -56,7 +39,7 @@ https://chosenecho.github.io/try-together-index/index.json
 
 ## 插件与仓库
 
-下面的包名可用来核对安装身份。每个插件独立发版，具体版本见[正式索引](https://chosenecho.github.io/try-together-index/index.json)。
+每个插件独立发版。
 
 | 插件 | 仓库 | 源码包名 |
 | --- | --- | --- |
@@ -69,7 +52,7 @@ https://chosenecho.github.io/try-together-index/index.json
 
 ## 在研与候选
 
-一起逛仍在开发，暂未收录进正式索引。其他设想见[候选产品](document/candidate-products.md)。
+一起逛仍在开发。其他设想见[候选产品](document/candidate-products.md)。
 
 ## 开发与维护
 

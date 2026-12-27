@@ -4,7 +4,7 @@
 
 ## 使用插件
 
-[实机演示与示例文件](showcase/README.md) · [安装、升级与卸载](install.md) · [AI 命令行安装](install-ai.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
+[实机演示与示例文件](showcase/README.md) · [让 AI 安装](install-ai.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
 
 [首次系列发布](releases/series-2026-12-27.md) · [分享文案与演示素材](share.md) · [反馈与维护](feedback.md)
 
@@ -14,12 +14,12 @@
 
 | 问题 | 在哪里维护 |
 | --- | --- |
-| 哪些插件已正式加入，委托和接手有哪些边界 | [系列产品需求](product-requirements.md)定义正式成员与共同职责。[六个正式插件](../README.md#开始使用)可分别查看源码，[安装与升级](install.md#更新与迁移)说明更新与备份流程。 |
+| 哪些插件已正式加入，委托和接手有哪些边界 | [系列产品需求](product-requirements.md)定义正式成员与共同职责。[六个正式插件](../README.md#开始使用)可分别查看源码。 |
 | 插件如何独立开发、验证、发布 | [开发规范](development-guidelines.md)规定工程范围。具体命令、候选包和回归基线归各插件仓。 |
 | 产品图标、交互、文案、语言和无障碍怎么处理 | [界面规范](interface-guidelines.md)定义共同原则。具体操作、状态和失败反馈归插件的界面文档。 |
 | 已有项目怎样并入系列 | [接入已有插件](onboarding.md)说明身份核对、文档映射、测试缺口和改名影响。只有设想时先查[候选方向](candidate-products.md)。 |
 | 多个项目出现同类故障 | [错误记录](error-log.md)保留复现条件和不同版本的结果。能复现的最小测试回到受影响的各仓。 |
-| 哪个版本可安装 | 查[正式索引](https://chosenecho.github.io/try-together-index/index.json)中对应包的版本、`engines.dsh` 和来源提交。[发布状态检查](release-status.md)可核对发行包、CI、索引和本地工作树。 |
+| 哪个版本可安装 | 查[安装索引](../index.json)中对应包的版本、`engines.dsh` 和来源提交。[发布状态检查](release-status.md)可核对发行包、CI、索引和本地工作树。 |
 
 正式插件从目标仓的 `docs/README.md` 进入。改动用户行为时，先核对相关需求和界面状态，再核对实现、覆盖清单与本仓断言。历史报告只回答当时测过什么，不随新版本改写。
 
@@ -34,9 +34,10 @@
 ```sh
 python -m pip install pytest httpx pyyaml Pillow
 python -B -m pytest -q tests -p no:cacheprovider
+python -B -m unittest discover -s scripts/index
 ```
 
-这条命令验证本仓导航、六个正式成员与仓库、包名的对应关系及准备清单是否重复、图标与发行包校验的离线用例、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
+以上命令验证本仓导航、六个正式成员与仓库、包名的对应关系及准备清单是否重复、图标与发行包校验的离线用例、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
 
 ## 保留的工具与资料
 
