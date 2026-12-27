@@ -32,11 +32,11 @@
 在仓库根目录使用 Python 3.12，按[工作流](../.github/workflows/test.yml)准备依赖。
 
 ```sh
-python -m pip install pytest httpx pyyaml
+python -m pip install pytest httpx pyyaml Pillow
 python -B -m pytest -q tests -p no:cacheprovider
 ```
 
-这条命令验证本仓导航、六个正式成员与仓库、包名的对应关系及准备清单是否重复、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
+这条命令验证本仓导航、六个正式成员与仓库、包名的对应关系及准备清单是否重复、图标与发行包校验的离线用例、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
 
 ## 保留的工具与资料
 

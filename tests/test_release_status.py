@@ -1,4 +1,5 @@
 """Offline controls for the public release audit."""
+import base64
 from pathlib import Path
 from io import BytesIO
 import json
@@ -6,6 +7,7 @@ import tarfile
 from unittest.mock import patch
 
 import pytest
+from PIL import Image
 
 from scripts import check_release_status as audit
 
@@ -41,7 +43,8 @@ def test_runtime_change_even_without_version_bump():
     assert not audit.runtime_changes(before, dict(before, **{"index.json": "new", "tests/a.py": "1"}))
 
 
-def test_bilingual_readmes_do_not_require_a_plugin_release():
+def test_documentation_changes_do_not_require_a_plugin_release():
+    assert not audit.runtime_changes({"DEVELOPMENT_PLAN.md": SHA}, {})
     before = {"README.md": "old", "README.en.md": "old"}
     after = {"README.md": "new", "README.en.md": "new"}
     assert audit.runtime_changes(before, after) == []
@@ -89,6 +92,13 @@ def test_tampered_archive_or_missing_entry():
         return buff.getvalue()
 
     assert audit.verify_files(pack(), tree, PKG) == 4
+    with pytest.raises(ValueError, match="icon missing"):
+        audit.verify_files(pack(), tree, PKG, icon=("icon.svg", b"old"))
+    files["icon.svg"] = b"new"
+    tree["icon.svg"] = audit.blob(b"new")
+    assert audit.verify_files(pack(), tree, PKG, icon=("icon.svg", b"new")) == 5
+    with pytest.raises(ValueError, match="icon differs"):
+        audit.verify_files(pack(), tree, PKG, icon=("icon.svg", b"old"))
     with pytest.raises(ValueError, match="missing packaged"):
         audit.verify_files(pack(), tree, dict(PKG, files=["locale/*.json"]))
     files["bundle.js"] = b"modified"
@@ -97,6 +107,40 @@ def test_tampered_archive_or_missing_entry():
     del files["bundle.js"]
     with pytest.raises(ValueError, match="missing"):
         audit.verify_files(pack(), tree, PKG)
+
+
+def test_png_url_dimensions_and_transparency():
+    url = f"https://raw.githubusercontent.com/ChosenEcho/{REPO}/main/icons/icon.png"
+    pkg = dict(PKG, icon="./icons/icon.png")
+    with patch.object(audit, "public") as fetch:
+        with pytest.raises(ValueError, match="wrong PNG URL"):
+            audit.public_icon(REPO, pkg, url.replace(REPO, "draw-together"))
+        fetch.assert_not_called()
+        for side, background, ink, valid in [(360, 0, True, True), (48, 0, True, False),
+                                              (360, 255, True, False), (360, 0, False, False)]:
+            image = Image.new("RGBA", (side, side), (0, 0, 0, background))
+            if ink:
+                image.putpixel((5, 5), (0, 50, 200, 255))
+            buf = BytesIO()
+            image.save(buf, format="PNG")
+            fetch.return_value = buf.getvalue()
+            if valid:
+                assert audit.public_icon(REPO, pkg, url) == ("icons/icon.png", fetch.return_value)
+            else:
+                with pytest.raises(ValueError):
+                    audit.public_icon(REPO, pkg, url)
+
+
+def test_inline_icon_uses_package_export_and_strict_base64():
+    pkg = dict(PKG, exports={"./icon": "./icon.svg"})
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M0 0H1"/></svg>'
+    src = "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+    assert audit.public_icon("dsh-clarify", pkg, src) == ("icon.svg", svg)
+    for source in (src + "#", "data:image/png;base64,abc", "https://example.org/icon.svg"):
+        with pytest.raises(ValueError):
+            audit.public_icon("dsh-clarify", pkg, source)
+    with pytest.raises(ValueError, match="declaration"):
+        audit.public_icon("dsh-local-dictation", PKG, src)
 
 
 def test_local_dirty_divergent_and_stale_report(tmp_path):

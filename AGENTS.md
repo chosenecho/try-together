@@ -2,7 +2,7 @@
 
 正式成员为一起记忆、一起阅读、一起写作、一起画画、一起说清和一起听写。核对[源码与安装身份](README.md#开始使用)时区分仓库名、源码包名和已发布包名。
 
-先从[目录导航](document/README.md)区分现行规则、历史工具与实验。接入原有项目时按[接入说明](document/onboarding.md)核对实际文件名和现有身份。先读[系列产品需求](document/product-requirements.md)和[开发规范](document/development-guidelines.md)。涉及正式插件时，以该插件仓的 `docs/PRD.md` 界定功能，从该仓 `docs/README.md` 查找架构、界面和测试文档，保留文件名大小写。旧版方案仅供追溯。沿用全局 AGENTS.md 的协作约定。
+先从[目录导航](document/README.md)区分现行规则、历史工具与实验。接入原有项目时按[接入说明](document/onboarding.md)核对实际文件名和现有身份。先读[系列产品需求](document/product-requirements.md)和[开发规范](document/development-guidelines.md)。涉及正式插件时，以该插件仓的 `docs/PRD.md` 界定功能，从该仓 `docs/README.md` 查找架构、界面和测试文档，保留文件名大小写。旧版方案可从 Git 历史追溯。沿用全局 AGENTS.md 的协作约定。
 
 ## 不得擅自扩大职责和任务范围
 

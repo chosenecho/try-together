@@ -12,6 +12,9 @@ import subprocess
 import sys
 import tarfile
 import urllib.request
+from xml.etree import ElementTree
+
+from PIL import Image
 
 PAGES = "https://chosenecho.github.io/try-together-index/index.json"
 MEMBERS = {
@@ -75,7 +78,7 @@ def runtime_changes(before, after):
     def metadata(path):
         return (path.startswith(("tests/", "docs/", ".github/", "testkit/"))
                 or path in {"index.json", "README.md", "README.en.md", "CHANGELOG.md",
-                            "AGENTS.md", "RELEASING.md"}
+                            "AGENTS.md", "RELEASING.md", "DEVELOPMENT_PLAN.md"}
                 or path.endswith(".test.mjs"))
     return sorted(p for p in before.keys() | after.keys()
                   if before.get(p) != after.get(p) and not metadata(p))
@@ -85,7 +88,7 @@ def blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
 
 
-def verify_files(data, files, pkg):
+def verify_files(data, files, pkg, *, icon=None):
     seen = set()
     with tarfile.open(fileobj=BytesIO(data), mode="r:gz") as archive:
         for member in archive:
@@ -100,6 +103,8 @@ def verify_files(data, files, pkg):
                 continue
             require(member.size <= 64 * 1024**2, "oversized member")
             raw = archive.extractfile(member).read()
+            if icon and path == icon[0]:
+                require(raw == icon[1], "index icon differs from release: " + path)
             require(files.get(path) in (blob(raw), blob(raw.replace(b"\r\n", b"\n"))),
                     "archive differs from tag: " + path)
     for path in ["package.json", pkg["exports"]["."], pkg["exports"]["./client"],
@@ -110,10 +115,39 @@ def verify_files(data, files, pkg):
         required = {path for path in files if path.startswith(pattern + "/")
                     or fnmatch.fnmatchcase(path, pattern)}
         require(required and required <= seen, "missing packaged resource: " + pattern)
+    if icon:
+        require(icon[0] in seen, "icon missing from release: " + icon[0])
     return len(seen)
 
 
-def verify_assets(repo, release, files, pkg):
+def public_icon(repo, pkg, source):
+    if repo in {"dsh-clarify", "dsh-local-dictation"}:
+        path = "icon.svg"
+        prefix = "data:image/svg+xml;base64,"
+        require(source.startswith(prefix), "expected inline SVG")
+        data = base64.b64decode(source[len(prefix):], validate=True)
+        require(len(data) <= 1024**2 and b"<!" not in data, "invalid SVG data")
+        root = ElementTree.fromstring(data.decode("utf8"))
+        require(root.tag == "{http://www.w3.org/2000/svg}svg" and
+                root.get("viewBox") == "0 0 48 48" and len(root), "invalid SVG geometry")
+    else:
+        path = "icons/icon.png"
+        url = f"https://raw.githubusercontent.com/ChosenEcho/{repo}/main/{path}"
+        require(source == url, "wrong PNG URL")
+        data = public(url, 1024**2)
+        with Image.open(BytesIO(data), formats=["PNG"]) as image:
+            require(image.size == (360, 360) and image.mode == "RGBA", "expected 360 px RGBA PNG")
+            alpha = image.getchannel("A")
+            require(alpha.getextrema()[0] == 0 and alpha.getbbox() is not None,
+                    "icon needs transparent background and visible artwork")
+            require(all(alpha.getpixel((x, y)) == 0 for x in (0, 359) for y in (0, 359)),
+                    "icon corners must be transparent")
+    declared = pkg.get("icon") or pkg["exports"].get("./icon")
+    require(declared == "./" + path, "wrong icon declaration")
+    return path, data
+
+
+def verify_assets(repo, release, files, pkg, entry):
     filename = f"{pkg['name']}-{pkg['version']}.tgz"
     assets = {a["name"]: a for a in release["assets"]}
     require([f for f in assets if f.endswith(".tgz")] == [filename], "wrong release archive")
@@ -123,7 +157,9 @@ def verify_assets(repo, release, files, pkg):
     require(assets[filename]["digest"] == "sha256:" + digest, "asset digest mismatch")
     sums = public(url + "SHA256SUMS.txt", 65536).decode("utf-8-sig").splitlines()
     require(any(line.split() == [digest, filename] for line in sums), "checksum mismatch")
-    return {"files": verify_files(raw, files, pkg), "sha256": digest}
+    icon = public_icon(repo, pkg, entry["icon"])
+    return {"files": verify_files(raw, files, pkg, icon=icon), "sha256": digest,
+            "iconSha256": hashlib.sha256(icon[1]).hexdigest()}
 
 
 def ci(repo, sha):
@@ -175,7 +211,7 @@ def inspect_public(row, entry):
                 "missing regression job")
         baseline = json.loads(content(repo, ref, "tests/regression/baseline.json"))
         require(baseline["package"] == pkg["name"] and baseline["cases"], "wrong baseline")
-    row.update(verify_assets(repo, release, files, pkg))
+    row.update(verify_assets(repo, release, files, pkg, entry))
 
 
 def git(path, *args):
