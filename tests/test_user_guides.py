@@ -81,7 +81,11 @@ def test_installation_paths():
     ai = read("document/install-ai.md")
     prompt = home.split("## 开始使用")[0]
     assert "https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md" in prompt
+    assert SOURCE in prompt.splitlines() and "添加索引源" in prompt
     assert SOURCE in ai and "dsh plugin --profile" in ai and "source.commit" in ai
+    for field in ("dsh.profile.bundles", "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+                  "cordis.patch.yml", "id: plugin-market", "@deepseek-ai/dsh-plugin-market", "config.indexes"):
+        assert field in ai
     assert not (ROOT / "document/install.md").exists()
     assert not (ROOT / "document/installation").exists()
     entries = json.loads(read("index.json"))["plugins"]

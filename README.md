@@ -4,10 +4,16 @@
 
 ## 安装
 
-把下面这句话发给能在本机运行命令的 AI，按需替换插件名。
+**在 DSH 里添加索引源**　打开「插件 → 发现 → 添加索引源」，在「源地址」填入下面的网址。看不到「发现」时，先在「插件 → 实验性插件」开启「自定义插件索引」。
 
 ```text
-请按 https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md 帮我安装「一起写作」。
+https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
+```
+
+**让 AI 安装**　把下面这句话发给能操作本机文件和命令行的 AI，按需替换插件名。
+
+```text
+请按 https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md 帮我在 DSH 添加「一起试试」索引源并安装「一起写作」。
 ```
 
 ## 开始使用
