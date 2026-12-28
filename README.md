@@ -73,3 +73,5 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 [文档导航](document/README.md) · [产品需求](document/product-requirements.md) · [开发规范](document/development-guidelines.md) · [界面规范](document/interface-guidelines.md) · [接入插件](document/onboarding.md) · [错误记录](document/error-log.md) · [发布状态](document/release-status.md)
 
 各插件的 `docs/README.md` 收录需求、实现和验证方法。按各仓 `docs/testing.md` 准备环境后运行 `npm run regression`。默认检查 L0–L2，真实宿主和模型专项自选。
+
+[MITNC-1.1（No Capture）](LICENSE)
