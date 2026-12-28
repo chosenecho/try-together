@@ -9,7 +9,9 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    outputs:
+      published: ${{ steps.publish.outputs.sha }}
     permissions:
       contents: write
     steps:
@@ -22,29 +24,62 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -B scripts/index/sync.py
-          if ! git diff --quiet -- index.json || [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            echo 'publish=true' >> "$GITHUB_OUTPUT"
-          fi
-        id: check
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        if: steps.check.outputs.publish == 'true'
         with:
           node-version: 24
           package-manager-cache: false
-      - if: steps.check.outputs.publish == 'true'
+      - name: Check GitHub catalog with DSH
         run: |
-          npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.3.0-rc.3
+          npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.4.0-rc.1
           node scripts/index/validate.mjs
       - name: Update index.json
-        if: steps.check.outputs.publish == 'true'
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git diff --check -- index.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if ! git diff --quiet -- index.json; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'Sync published plugin versions' -- index.json
             gh auth setup-git
             git push origin HEAD:main
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  mirror:
+    needs: sync
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Recheck published releases on a clean runner
+        env:
+          EXPECTED: ${{ needs.sync.outputs.published }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          python3 -B scripts/index/sync.py --check --gitee "$RUNNER_TEMP/domestic.json"
+      - name: Publish and verify public Gitee mirrors
+        env:
+          MIRROR_KEY: ${{ secrets.GITEE_MIRROR_SSH_KEY }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          test -n "$MIRROR_KEY"
+          umask 077
+          printf '%s\n' '[ssh.gitee.com]:443 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKxHSJ7084RmkJ4YdEi5tngynE8aZe2uEoVVsB/OvYN' > "$RUNNER_TEMP/gitee_hosts"
+          eval "$(env -u MIRROR_KEY ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null' EXIT
+          printf '%s\n' "$MIRROR_KEY" | env -u MIRROR_KEY ssh-add -
+          unset MIRROR_KEY
+          export GIT_SSH_COMMAND="ssh -F /dev/null -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/gitee_hosts -o GlobalKnownHostsFile=/dev/null -o ConnectTimeout=20"
+          git ls-remote --exit-code ssh://git@ssh.gitee.com:443/chosenecho/try-together.git HEAD
+          python3 -B scripts/index/mirror.py "$RUNNER_TEMP/domestic.json"

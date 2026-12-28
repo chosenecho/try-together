@@ -4,7 +4,15 @@
 
 ## 安装
 
-**在 DSH 里添加索引源**　打开「插件 → 发现 → 添加索引源」，在「源地址」填入下面的网址。看不到「发现」时，先在「插件 → 实验性插件」开启「自定义插件索引」。
+**在 DSH 里添加索引源**　打开「插件 → 发现 → 添加索引源」，在「源地址」填入以下地址之一，其他字段留空。看不到「发现」时，先在「插件 → 实验性插件」开启「自定义插件索引」。
+
+**国内推荐 · Gitee**　需要本机已安装 Git。复制完整地址，包括开头的 `git+`。
+
+```text
+git+https://gitee.com/chosenecho/try-together.git
+```
+
+**GitHub**　两个源提供相同的正式版本，选一个即可。已用写作测试源的用户可在「索引源」中移除带 `ref=install-test` 的旧地址。
 
 ```text
 https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json

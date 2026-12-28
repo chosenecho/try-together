@@ -4,6 +4,14 @@
 
 总仓每半小时从六个插件的正式 Release 同步 [index.json](../index.json)，也可手动运行 [Sync plugin index](../.github/workflows/sync.yml)。本地只读核对用 `python -B scripts/index/sync.py --check`。
 
+## 国内镜像
+
+国内源是 `git+https://gitee.com/chosenecho/try-together.git`。DSH 从默认分支读取根目录的 `index.json`。不要使用会重定向的 Raw 地址。国内索引内嵌图标，保持正式版本、包名、DSH 要求和提交不变，下载指向 Gitee。
+
+同一工作流每半小时和手动触发时都会核对国内镜像，即使 GitHub 索引没有变化也会重试。先同步六个插件的 main 和正式版本标签，匿名核对全部提交后再更新总仓。同步不强推、不删除分支或覆盖已有标签。若失败，先查 Actions 日志和冲突的引用，修复后重新运行 Sync plugin index。不要在 Gitee 上强制从 GitHub 导入总仓，否则国内索引将被海外版覆盖。
+
+专用公钥在 Gitee 个人设置中，私钥只交给 GitHub 总仓 Actions 的 `GITEE_MIRROR_SSH_KEY`。这是账号级 Git 权限。轮换时先添加新公钥并替换密钥，手动运行验证后撤销旧公钥。主机密钥变化时先独立核实，再更新固定值。
+
 ## 准备候选包
 
 1. 逐仓比较上个正式标签、当前提交与工作树。若只有文档或测试变化，可保留现有正式版本。产品修复按本仓版本策略更新 `package.json`、对应的锁文件、安装说明和 `CHANGELOG.md`。保留旧版发布记录。

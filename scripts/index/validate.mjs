@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 const registry = JSON.parse(readFileSync(new URL('./registry.json', import.meta.url), 'utf8'));
 const catalog = JSON.parse(readFileSync(process.argv[2] ?? new URL('../../index.json', import.meta.url), 'utf8'));
 assert.deepEqual(catalog.title, {zh: '一起试试', en: 'Try Together'});
+const domestic = process.argv[3] === '--gitee';
 const remaining = new Set(Object.keys(registry));
 assert.equal(remaining.size, 6, 'The catalog must contain six registered packages');
 const repositories = new Set();
@@ -20,11 +21,14 @@ for (const plugin of catalog.plugins) {
     const svg = Buffer.from(plugin.icon.slice(prefix.length), 'base64');
     assert.equal(prefix + svg.toString('base64'), plugin.icon, name);
     assert.match(svg.toString('utf8'), /^\s*<svg\s[^>]*>[^]*<\/svg>\s*$/, name);
+  } else if (domestic) {
+    assert.match(plugin.icon, /^data:image\/png;base64,iVBORw0KGgo/);
   } else {
     assert.equal(plugin.icon, 'https://raw.githubusercontent.com/ChosenEcho/' +
                  registry[name].repo + '/main/icons/icon.png', name);
   }
-  const url = 'https://github.com/ChosenEcho/' + registry[name].repo;
+  const url = (domestic ? 'https://gitee.com/chosenecho/' : 'https://github.com/ChosenEcho/') + registry[name].repo;
+  if (domestic) assert.equal(plugin.homepage, url + '#readme');
   assert.equal(repository.url, url, name);
   assert(!repositories.has(url), 'Multiple packages for ' + url);
   repositories.add(url);
@@ -37,7 +41,7 @@ for (const plugin of catalog.plugins) {
   assert(release.engines.dsh.trim(), 'Missing DSH compatibility: ' + name);
 }
 assert.equal(remaining.size, 0, 'Missing packages: ' + [...remaining].join(', '));
-for (const url of ['https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json',
+for (const url of domestic ? ['git+https://gitee.com/chosenecho/try-together.git'] : ['https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json',
                    'git+https://github.com/ChosenEcho/try-together.git']) {
   const index = parseMarketIndex(catalog, url);
   assert.equal(index.plugins.length, 6);

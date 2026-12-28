@@ -83,7 +83,7 @@ def tag_commit(repo, tag, get):
     return target['sha']
 
 
-def update(plugin, get=api):
+def update(plugin, get=api, *, icons=None):
     name = plugin['name']
     repo = 'repos/ChosenEcho/' + repository_for(plugin)
     current, = plugin['versions']
@@ -100,6 +100,8 @@ def update(plugin, get=api):
     if not isinstance(engine, str) or not engine.strip():
         raise ValueError('Missing Harness compatibility for ' + name)
     icon = check_archive(repo, release, pkg)
+    if icons is not None:
+        icons[pkg["name"]] = icon
     if pkg['name'] in {'dsh-clarify-together', 'dsh-voice-input-together'}:
         expected_icon = 'data:image/svg+xml;base64,' + base64.b64encode(icon).decode('ascii')
     else:
@@ -129,12 +131,12 @@ def validate(plugins):
         raise ValueError('Only one stable release per package is allowed')
 
 
-def sync(path, get=api, *, check=False):
+def sync(path, get=api, *, check=False, icons=None):
     check_directory(REGISTRY, (ROOT / 'README.md').read_text(encoding='utf8'))
     index = json.loads(path.read_bytes())
     plugins = latest_only(index['plugins'])
     for plugin in plugins:
-        update(plugin, get)
+        update(plugin, get, icons=icons)
     validate(plugins)
     if plugins != index['plugins']:
         if check:
@@ -149,6 +151,14 @@ def sync(path, get=api, *, check=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='compare with GitHub without writing')
-    for plugin in sync(ROOT / 'index.json', check=parser.parse_args().check):
+    parser.add_argument('--gitee', type=Path, help='also render the domestic catalog from verified release icons')
+    args = parser.parse_args()
+    icons = {}
+    plugins = sync(ROOT / 'index.json', check=args.check, icons=icons)
+    if args.gitee:
+        from mirror import domestic
+        catalog = domestic(json.loads((ROOT / 'index.json').read_bytes()), icons)
+        args.gitee.write_bytes((json.dumps(catalog, ensure_ascii=False, indent=2) + '\n').encode())
+    for plugin in plugins:
         release = plugin['versions'][0]
         print(plugin['name'], release['version'], release['source']['commit'])

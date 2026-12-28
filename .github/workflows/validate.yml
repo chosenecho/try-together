@@ -15,10 +15,12 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
-      - run: npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.3.0-rc.3
+      - run: npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.4.0-rc.1
       - run: node scripts/index/validate.mjs
       - run: python3 -B -m unittest discover -s scripts/index
       - name: Verify series directory, release commits, archives and DSH compatibility
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -B scripts/index/sync.py --check
+        run: |
+          python3 -B scripts/index/sync.py --check --gitee "$RUNNER_TEMP/domestic.json"
+          node scripts/index/validate.mjs "$RUNNER_TEMP/domestic.json" --gitee
