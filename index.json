@@ -9,12 +9,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.7.1",
-          "publishTimestamp": 1798449039,
+          "version": "0.7.2",
+          "publishTimestamp": 1798455507,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/write-together",
-            "commit": "aa95de38588a34b8ef1603fffccf77b99cc33c38"
+            "commit": "f0dbeae56b0081f9ab97481fb858848363202bae"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
