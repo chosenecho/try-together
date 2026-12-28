@@ -3,7 +3,7 @@
 python -B testkit/tt.py setup                          # pinned Node + DSH runtime, browser check
 python -B testkit/tt.py test                           # engineering regression, every repository, L0-L3
 python -B testkit/tt.py test reading --level L3 --case P02
-python -B testkit/tt.py up reading writing [--real --budget 80000]
+python -B testkit/tt.py up reading writing [--real]
 """
 import argparse
 import json
@@ -124,10 +124,13 @@ def write_summary(report, out):
         reason = (case.get('reason') or '').replace('|', '/').replace('\n', ' ')[:200]
         lines.append(f'| {case["id"]} | {case["level"]} | {case["status"]} | {reason} |')
     usage = report.get('usage')
-    if usage and usage['total_tokens']:
-        lines += ['', f'真实模型用量 {usage["total_tokens"]} tokens，路由 {report["env"]["model_route"]}。']
-    if report.get('estimated_budget_tokens'):
-        lines += ['', f'部分请求未返回用量，另按估算扣减预算 {report["estimated_budget_tokens"]} tokens，实际总用量未知。']
+    if usage and usage['total_tokens'] is not None:
+        lines += ['', f'真实模型已报告用量 {usage["total_tokens"]} tokens，路由 {report["env"]["model_route"]}。']
+    missing = report.get('usage_missing', [])
+    if 'total_tokens' in missing:
+        lines += ['', '部分请求未返回用量，实际总用量未知。']
+    elif missing:
+        lines += ['', '总量已知，部分请求缺少输入或输出明细。']
     (out / 'summary.md').write_text('\n'.join(lines) + '\n', encoding='utf8')
 
 
@@ -182,9 +185,11 @@ def cmd_test(cfg, args):
             add([contract_case(cfg, plugin, out, env)])
         if 'L3' in levels:
             add(regression_cases(cfg, plugin, 'L3', args.case, out))
-    report['usage'] = {k: sum((c.get('usage') or {}).get(k, 0) for c in report['cases'])
-                       for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')}
-    report['estimated_budget_tokens'] = sum(c.get('estimated_budget_tokens', 0) for c in report['cases'])
+    report['usage'] = {}
+    for key in ('prompt_tokens', 'completion_tokens', 'total_tokens'):
+        known = [(case.get('usage') or {}).get(key) for case in report['cases']]
+        report['usage'][key] = sum(n for n in known if n is not None) if any(n is not None for n in known) else None
+    report['usage_missing'] = sorted({k for case in report['cases'] for k in case.get('usage_missing', [])})
     (out / 'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf8')
     write_summary(report, out)
     failed = [c['id'] for c in report['cases'] if c['status'] == 'fail']
@@ -221,10 +226,6 @@ def cmd_up(cfg, args):
     from model import ModelServer
     plugins = [p for p in resolve_targets(cfg, args.targets)[0] if p != SERIES]
     mode = 'relay' if args.real else 'scripted'
-    if args.real:
-        if not args.budget or args.budget < 0:
-            raise SystemExit('up --real requires a positive --budget <tokens>')
-        cfg['model']['budget_tokens'] = args.budget
     folder = Path(tempfile.mkdtemp(prefix='tt-up-'))
     model = ModelServer(cfg, mode)
     host = Host(cfg, folder, plugins, model.base_url, [p.name for p in config.FIXTURES.iterdir() if p.is_file()])
@@ -240,7 +241,7 @@ def cmd_up(cfg, args):
     finally:
         host.stop()
         model.close()
-        print('usage', model.usage, 'tool calls', len(model.calls))
+        print(model.usage_report(), 'tool calls', len(model.calls))
     return 0
 
 
@@ -256,7 +257,6 @@ def main():
     up = sub.add_parser('up')
     up.add_argument('targets', nargs='+')
     up.add_argument('--real', action='store_true')
-    up.add_argument('--budget', type=int)
     args = parser.parse_args()
     cfg = config.load()
     try:

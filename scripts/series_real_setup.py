@@ -15,7 +15,7 @@ for name in ['reading','drawing']:
 shutil.copy2('/opt/ka-dsh-lab/work/reading-demo.pdf',B/'home/reading-demo.pdf')
 subprocess.run(['chown','-R','ka-dsh:ka-dsh',str(profile)],check=True)
 p=B/'home/.dsh/profiles/web/cordis.patch.yml'
-s=p.read_text().replace('http://127.0.0.1:18971/v1','http://127.0.0.1:13426/v1').replace('eh-local','auto/deepseek-v4.1-flash').replace('maxTokens: 1536','maxTokens: 2048')
+s=p.read_text().replace('http://127.0.0.1:18971/v1','http://127.0.0.1:13426/v1').replace('eh-local','auto/deepseek-v4.1-flash')
 p.write_text(s)
 log=B/'logs/web.log';log.write_text('')
 subprocess.run(['systemd-run','--collect','--unit=series-review-writing','--uid=ka-dsh','-p','RootDirectory=/opt/ka-dsh-lab','-p','BindReadOnlyPaths=/usr','-p','MountAPIVFS=yes','-p','TemporaryFileSystem=/tmp:mode=1777','-p','StandardOutput=append:'+str(log),'-p','StandardError=inherit','/home/lab/series-isolated/writing/start.sh'],check=True)

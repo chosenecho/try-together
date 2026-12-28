@@ -4,6 +4,18 @@
 
 总仓每半小时从六个插件的正式 Release 同步 [index.json](../index.json)，也可手动运行 [Sync plugin index](../.github/workflows/sync.yml)。本地只读核对用 `python -B scripts/index/sync.py --check`。
 
+## 准备候选包
+
+1. 逐仓比较上个正式标签、当前提交与工作树。若只有文档或测试变化，可保留现有正式版本。产品修复按本仓版本策略更新 `package.json`、对应的锁文件、安装说明和 `CHANGELOG.md`。保留旧版发布记录。
+2. 在目标仓执行 `npm run regression`，核对本次版本、运行环境、跳过项和基线。使用 `npm pack --ignore-scripts --json` 生成候选包，将输出放到独立目录。检查安装入口、资源、包清单和 SHA-256。不要把本机报告、缓存、调试日志或其他仓的改动混进提交。
+3. 按仓列出拟提交文件，独立审查产品边界和验证结果。准备阶段保留本地候选与发布说明草稿。远端标签、正式 Release 和安装索引仍指向已发布版本。
+
+## 正式发布与安装来源
+
+获准发布后，核对目标提交的主分支 CI。使用同一提交的 `vX.Y.Z` 标签和 Release 草稿，上传 `包名-X.Y.Z.tgz` 与 `SHA256SUMS.txt`。校验文件每行写 SHA-256 和对应文件名。核实标签、包名、版本、内容和摘要后再公开。若候选内容改变，重新构建和验证。
+
+[索引同步](../scripts/index/sync.py)读取已公开的正式发行版。插件独立发布，无需更新历史系列标签。索引同步后，再按下节检查用户实际获得的版本。
+
 ## 从公开发行版核对
 
 准备 Python 3.12、Git 和已登录的 GitHub CLI。运行 `python -m pip install Pillow` 安装 PNG 解码依赖。在总仓根目录执行以下命令。只需本仓，无需安装插件、启动 DSH 或访问用户数据。

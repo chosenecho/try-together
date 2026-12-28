@@ -20,10 +20,12 @@ const model='auto/deepseek-v4.1-flash'
 async function ask(input,r,system=instruction) {
   if(calls>=7) throw Error('limit')
   r.call=++calls
+  r.tokens=[null,null]
+  r.totalTokens=null
   const res=await fetch('http://127.0.0.1:3425/v1/chat/completions',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(45000),
     headers:{'Content-Type':'application/json',Authorization:'Bearer local-test'},
-    body:JSON.stringify({model,stream:true,max_tokens:2048,stream_options:{include_usage:true},
+    body:JSON.stringify({model,stream:true,max_tokens:131072,stream_options:{include_usage:true},
       messages:[{role:'system',content:system},{role:'user',content:input}]})
   })
   if(!res.ok) throw Error('HTTP '+res.status)
@@ -34,11 +36,16 @@ async function ask(input,r,system=instruction) {
       if(!line.startsWith('data:')||line.includes('[DONE]'))continue
       const event=JSON.parse(line.slice(5)), c=event.choices?.[0]
       if(event.model)r.model=event.model
-      if(event.usage)r.tokens=[event.usage.prompt_tokens,event.usage.completion_tokens]
+      if(event.usage){
+        const {prompt_tokens,completion_tokens,total_tokens}=event.usage
+        r.tokens=[prompt_tokens??r.tokens[0],completion_tokens??r.tokens[1]]
+        r.totalTokens=total_tokens??r.totalTokens
+      }
       if(c?.finish_reason)r.finish=c.finish_reason
       answer+=c?.delta?.content??''
     }
   }
+  if(r.totalTokens===null && r.tokens.every(Number.isFinite))r.totalTokens=r.tokens[0]+r.tokens[1]
   if (r.finish!=='stop'||/<\/?(think|reasoning|analysis)\b/i.test(answer))throw Error('incomplete')
   if(system===instruction)try{r.output=parseResult(answer)}catch{r.invalidLength=answer.length}
   return answer

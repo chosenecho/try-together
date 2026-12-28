@@ -131,11 +131,9 @@ class Session:
         finally:
             host.stop()
             model.close()
-        result['usage'] = model.usage
-        if model.estimated_tokens:
-            result.update(usage_unknown=True, estimated_budget_tokens=model.estimated_tokens)
+        result.update(model.usage_report())
         result['models'] = sorted(model.models)
-        result['model_errors'] = model.errors
+        result['model_errors'] = list(model.errors)
         return result
 
     def _open(self, page, host):

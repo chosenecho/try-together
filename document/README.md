@@ -6,11 +6,11 @@
 
 [实机演示与示例文件](showcase/README.md) · [让 AI 安装](install-ai.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
 
-[首次系列发布](releases/series-2026-12-27.md) · [分享文案与演示素材](share.md) · [反馈与维护](feedback.md)
+[发布记录](releases/README.md) · [分享文案与演示素材](share.md) · [反馈与维护](feedback.md)
 
 ## 要改什么
 
-所有改动先更新相关文档，逐项经人工审核同意后再实施。[人工评审](development-guidelines.md#人工评审) · [最新 RC 与测试版适配](development-guidelines.md#deepseek-harness-版本)
+开发从目标仓的 `docs/README.md` 进入，先对照 PRD、架构和用户授权。维护现行说明时看[评审边界](development-guidelines.md#人工评审)，涉及宿主时另看[版本适配](development-guidelines.md#deepseek-harness-版本)。
 
 | 问题 | 在哪里维护 |
 | --- | --- |
@@ -21,7 +21,11 @@
 | 多个项目出现同类故障 | [错误记录](error-log.md)保留复现条件和不同版本的结果。能复现的最小测试回到受影响的各仓。 |
 | 哪个版本可安装 | 查[安装索引](../index.json)中对应包的版本、`engines.dsh` 和来源提交。[发布状态检查](release-status.md)可核对发行包、CI、索引和本地工作树。 |
 
-正式插件从目标仓的 `docs/README.md` 进入。改动用户行为时，先核对相关需求和界面状态，再核对实现、覆盖清单与本仓断言。历史报告只回答当时测过什么，不随新版本改写。
+## 资料放在哪里
+
+- 本目录保存现行系列说明。用户入口、演示和素材分别由[首页](../README.md)、[示例目录](showcase/README.md)和 [media/](media/) 维护。
+- 插件的具体行为、覆盖清单和版本变更放在插件仓。准备发布时先看[候选包检查](release-status.md#准备候选包)。系列历史说明保留当时版本和链接。
+- [候选方向](candidate-products.md)与正式需求分开维护。实验记录、临时安装环境和本机验收报告留在各自工作区，不进入发行包。
 
 ## 制作离线素材包
 
@@ -46,5 +50,5 @@ python -B -m unittest discover -s scripts/index
 | [plugins/](../plugins/) | [dsh-make 技能](../plugins/dsh-make/skills/make-an-idea/SKILL.md)和 [dsh-map 原型](../plugins/dsh-map/)保留在原路径。正式成员和可安装版本分别查上表。 |
 | [testkit/](../testkit/) | 旧联合执行器按[配置](../testkit/env.toml)从相邻目录找源码，仍含旧探索项目。直接执行 `testkit/tt.py test` 默认包含 L3，可能启动宿主。 |
 | [tests/](../tests/) | 保留[联合场景](../tests/scenarios/)和[早期样本](../tests/fixtures/)。当前自检会读取场景，删除或迁移前核对测试引用。 |
-| [scripts/](../scripts/) | 旧部署、浏览器探针和模型实验依赖当时的目录与环境，部分命令会改变本机部署。只有复查对应实验时才考虑使用。[连接与排障](../scripts/dsh_lab/README.md)单独维护。 |
+| [脚本目录](../scripts/README.md) | 从这里区分现行发布工具、素材工具和历史实验。旧部署与模型探针仅在复查对应实验时使用。 |
 | `results/` | 本仓忽略的本机运行结果。分享证据前去除凭据、个人路径、真实对话、录音和作品。 |

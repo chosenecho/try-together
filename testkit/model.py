@@ -4,8 +4,8 @@ scripted: each user turn gets a list of tool calls; they are returned one per ag
           then the turn ends with a short text reply. No network. A string argument "$last.a.b"
           is replaced with that field of the previous tool result (JSON), e.g. a document id.
           Requests that offer no tools (background helpers) get the short reply and keep the script.
-relay:    requests are forwarded to the gateway with the configured route. Usage is metered and
-          the run stops at the token budget.
+relay:    requests are forwarded to the gateway with the configured route. Usage is informational.
+          Missing usage never prevents the next request.
 Both modes record every tool call the model made and the result the host returned.
 """
 import http.client
@@ -20,10 +20,6 @@ MODEL_ID = 'tt-model'
 FINAL_TEXT = '好的，已完成。'
 
 
-class BudgetExceeded(Exception):
-    pass
-
-
 class ModelServer:
     def __init__(self, cfg, mode):
         if mode not in ('scripted', 'relay'):
@@ -31,12 +27,13 @@ class ModelServer:
         self.cfg, self.mode = cfg, mode
         self.lock = threading.Lock()
         self.relay_lock = threading.Lock()
-        self.estimated_tokens = 0
+        self._metered_requests = 0
+        self._missing = set()
         self.turn = 0
         self.pending = []
         self.calls = []        # every tool call: {turn, name, args, id, result}
         self.requests = 0
-        self.usage = {'prompt_tokens': 0, 'completion_tokens': 0, 'total_tokens': 0}
+        self.usage = dict.fromkeys(('prompt_tokens', 'completion_tokens', 'total_tokens'))
         self.offered = {}      # turn -> tool names offered to the agent
         self.snapshots = {}
         self.markers = ()
@@ -118,9 +115,6 @@ class ModelServer:
             else:
                 with self.relay_lock:
                     self._relay(h, body)
-        except BudgetExceeded:
-            self.errors.append('token budget exceeded')
-            h.send_error(429, 'testkit token budget exceeded')
         except Exception as error:
             self.errors.append(f'{type(error).__name__}: {error}')
             try:
@@ -227,8 +221,6 @@ class ModelServer:
 
     def _relay(self, h, body):
         model = self.cfg['model']
-        if self.estimated_tokens + self.usage['total_tokens'] >= model['budget_tokens']:
-            raise BudgetExceeded()
         agent = bool(body.pop('_offered'))
         if agent and self.allowed_tools is not None:
             # The host builds tool instructions before this scenario filters its schemas.
@@ -239,26 +231,24 @@ class ModelServer:
             body['stream_options'] = {'include_usage': True}
         target = urlsplit(model['gateway'])
         conn = http.client.HTTPConnection(target.hostname, target.port, timeout=300)
-        previous = self.usage['total_tokens']
-        rejected = False
+        usage = {}
         try:
             conn.request('POST', target.path.rstrip('/') + '/chat/completions', json.dumps(body).encode(),
                          {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + model['gateway_key']})
             response = conn.getresponse()
-            rejected = response.status == 429
             h.send_response(response.status)
             h.send_header('Content-Type', response.getheader('Content-Type', 'application/json'))
             h.end_headers()
             with self.lock:
                 turn = self.turn
-            if not body.get('stream'):
+            if response.status != 200 or not body.get('stream'):
                 data = response.read()
                 if response.status == 200:
                     value = json.loads(data)
+                    self._observe_usage(value, usage)
                     if self._gateway_error(value):
                         h.wfile.write(data)
                         return
-                    self._meter(value.get('usage'), value.get('model'))
                     tool_calls = (value.get('choices') or [{}])[0].get('message', {}).get('tool_calls') or []
                     blocked = [tc['function']['name'] for tc in tool_calls
                                if self.allowed_tools is not None and tc['function']['name'] not in self.allowed_tools]
@@ -275,12 +265,14 @@ class ModelServer:
                         self.last_reply = value['choices'][0]['message'].get('content') or ''
                         self.finished.add(turn)
                 else:
-                    h.wfile.write(data)
                     self.errors.append(f'gateway HTTP {response.status}')
-                return
-            if response.status != 200:
-                h.wfile.write(response.read())
-                self.errors.append(f'gateway HTTP {response.status}')
+                    try:
+                        error = json.loads(data)
+                    except (ValueError, RecursionError):
+                        error = None
+                    if isinstance(error, dict):
+                        self._observe_usage({'usage': error.get('usage')}, usage)
+                    h.wfile.write(data)
                 return
             calls = {}
             buffered = []
@@ -299,7 +291,7 @@ class ModelServer:
                 chunk = json.loads(line[5:])
                 if self._gateway_error(chunk):
                     failed = True
-                self._meter(chunk.get('usage'), chunk.get('model'))
+                self._observe_usage(chunk, usage)
                 for choice in chunk.get('choices') or []:
                     finished |= choice.get('finish_reason') in ('stop', 'tool_calls', 'length', 'content_filter')
                     if agent and choice.get('index', 0) == 0:
@@ -334,10 +326,13 @@ class ModelServer:
                 self.finished.add(turn)
         finally:
             conn.close()
-            if not rejected and self.usage['total_tokens'] == previous:
-                # Conservative budget charge only. Never report it as metered usage.
-                limit = body.get('max_completion_tokens') or body.get('max_tokens') or model['max_tokens']
-                self.estimated_tokens += len(json.dumps(body, ensure_ascii=False).encode()) + limit
+            if 'total_tokens' not in usage and 'prompt_tokens' in usage and 'completion_tokens' in usage:
+                usage['total_tokens'] = usage['prompt_tokens'] + usage['completion_tokens']
+            with self.lock:
+                self._metered_requests += 1
+                self._missing.update(self.usage.keys() - usage.keys())
+                for key, count in usage.items():
+                    self.usage[key] = (self.usage[key] or 0) + count
 
     def _gateway_error(self, value):
         error = value.get('error')
@@ -353,15 +348,23 @@ class ModelServer:
         self.errors.append('gateway error: ' + code[:64])
         return True
 
-    def _meter(self, usage, model):
-        if model:
-            self.models.add(model)
-        if usage:
-            if not usage.get('total_tokens'):
-                usage = {**usage, 'total_tokens': (usage.get('prompt_tokens') or 0) + (usage.get('completion_tokens') or 0)}
-            with self.lock:
-                for key in self.usage:
-                    self.usage[key] += usage.get(key) or 0
+    def _observe_usage(self, event, usage):
+        if event.get('model'):
+            self.models.add(event['model'])
+        # Streaming updates may repeat cumulative counts. Add each request only once.
+        counts = event.get('usage')
+        if isinstance(counts, dict):
+            for key in self.usage:
+                value = counts.get(key)
+                if type(value) is int and value >= 0:
+                    usage[key] = value
+
+    def usage_report(self):
+        # Closing the listener can leave requests waiting for the relay lock or a reply.
+        with self.lock:
+            pending = self.mode == 'relay' and self._metered_requests < self.requests
+            missing = self.usage.keys() if pending else self._missing
+            return {'usage': self.usage.copy(), 'usage_missing': sorted(missing)}
 
     def _record(self, turn, call_id, name, arguments):
         try:
