@@ -86,3 +86,15 @@ class MirrorTest(TestCase):
             with self.assertRaisesRegex(ValueError, 'network unavailable'):
                 publish(path)
         git.assert_not_called()
+
+    @patch('mirror.git')
+    def test_only_adopt_matching_guide_edits(self, git):
+        from mirror import check_history, MARKER
+        base = 'a' * 40
+        git.side_effect = ['docs', 'last', 'README.md\ndocument/install-ai.md', '',
+                           MARKER + base, '', base]
+        check_history('prev', 'head')
+        git.assert_any_call('diff', '--quiet', 'head', 'prev', '--', 'README.md', 'document/install-ai.md')
+        git.side_effect = ['docs', 'last', 'index.json']
+        with self.assertRaisesRegex(ValueError, 'Unexpected changes'):
+            check_history('prev', 'head')

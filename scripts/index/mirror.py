@@ -109,6 +109,32 @@ def verify_default(public, expected):
         raise ValueError('Anonymous default branch does not match expected main: ' + expected)
 
 
+MARKER = 'Sync domestic catalog from '
+
+
+def check_history(prev, upstream):
+    # The installation guide may have been published via the web before SSH was ready.
+    # Only adopt documentation already identical to GitHub, never other local changes.
+    tip = prev
+    subject = git('log', '-1', '--format=%s', tip)
+    if not subject.startswith(MARKER):
+        last = git('log', '-1', '--first-parent', '--format=%H', '--grep=^' + MARKER, tip)
+        if last:
+            paths = git('diff', '--name-only', last, tip).splitlines()
+            if not set(paths) <= {'README.md', 'document/install-ai.md'}:
+                raise ValueError('Unexpected changes on Gitee')
+            if paths:
+                git('diff', '--quiet', upstream, tip, '--', *paths)
+            tip = last
+            subject = git('log', '-1', '--format=%s', tip)
+    base = subject.removeprefix(MARKER) if subject.startswith(MARKER) else tip
+    if not re.fullmatch('[a-f0-9]{40}', base):
+        raise ValueError('Unknown domestic history')
+    git('merge-base', '--is-ancestor', base, upstream)
+    if tip != base and base not in git('show', '-s', '--format=%P', tip).split():
+        raise ValueError('Unexpected mirror parent')
+
+
 def publish(path):
     source = json.loads((ROOT / 'index.json').read_bytes())
     catalog = json.loads(path.read_bytes())
@@ -126,14 +152,7 @@ def publish(path):
     prev = git('rev-parse', 'FETCH_HEAD')
     verify_default(public, prev)
     check_previous(json.loads(git('show', prev + ':index.json')), catalog)
-    marker = 'Sync domestic catalog from '
-    subject = git('log', '-1', '--format=%s', prev)
-    base = subject.removeprefix(marker) if subject.startswith(marker) else prev
-    if not re.fullmatch('[a-f0-9]{40}', base):
-        raise ValueError('Unknown domestic history')
-    git('merge-base', '--is-ancestor', base, upstream)
-    if prev != base and base not in git('show', '-s', '--format=%P', prev).split():
-        raise ValueError('Unexpected mirror parent')
+    check_history(prev, upstream)
     with TemporaryDirectory() as tmp:
         os.environ['GIT_INDEX_FILE'] = str(Path(tmp) / 'index')
         try:
@@ -156,7 +175,7 @@ def publish(path):
         return
     # Keep both histories. Never reset Gitee main or update a divergent plugin branch.
     parents = ['-p', prev] + (['-p', upstream] if upstream != prev else [])
-    commit = git('commit-tree', tree, *parents, '-m', marker + upstream)
+    commit = git('commit-tree', tree, *parents, '-m', MARKER + upstream)
     git('push', remote(SERIES), commit + ':' + MAIN)
     verify_default(public, commit)
     print('Domestic catalog published', commit)
