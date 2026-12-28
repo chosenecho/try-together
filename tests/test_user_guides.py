@@ -81,6 +81,11 @@ def test_installation_paths():
     ai = read("document/install-ai.md")
     prompt = home.split("## 开始使用")[0]
     assert "https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md" in prompt
+    domestic = "https://gitee.com/chosenecho/try-together.git"
+    example = prompt.split("**让 AI 安装**")[1].split("```text")[1].split("```")[0]
+    assert domestic in example and "document/install-ai.md" in example and "github" not in example.lower()
+    assert "国内优先用 Gitee" in ai and "git+" + domestic in ai and "git clone --depth 1 " + domestic in ai
+    assert "git+<source.url>.git#<source.commit>" in ai
     assert SOURCE in prompt.splitlines() and "添加索引源" in prompt
     assert SOURCE in ai and "dsh plugin --profile" in ai and "source.commit" in ai
     for field in ("dsh.profile.bundles", "@deepseek-ai/dsh-experimental-plugin-market-bundle",

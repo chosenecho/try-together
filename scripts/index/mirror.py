@@ -143,8 +143,8 @@ def publish(path):
             readme = re.sub(r'(https://gitee.com/chosenecho/[\w-]+)/main/', r'\1/raw/main/', readme)
             readme = readme.replace(CN + 'try-together/raw/main/index.json',
                                     'https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json')
-            readme = readme.replace('请按 ' + CN + 'try-together/raw/main/document/install-ai.md',
-                                    '请用 Git 匿名浅克隆 ' + CN + 'try-together.git，按 document/install-ai.md')
+            readme = readme.replace(CN + 'try-together/raw/main/document/install-ai.md',
+                                    'https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md')
             for name, content in [('index.json', path.read_bytes()), ('README.md', readme.encode())]:
                 blob = git('hash-object', '-w', '--stdin', data=content)
                 git('update-index', '--add', '--cacheinfo', '100644', blob, name)

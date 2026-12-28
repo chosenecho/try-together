@@ -18,10 +18,10 @@ git+https://gitee.com/chosenecho/try-together.git
 https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 ```
 
-**让 AI 安装**　把下面这句话发给能操作本机文件和命令行的 AI，按需替换插件名。
+**让 AI 安装**　复制下面这句话，按需替换插件名。[GitHub 备用指引](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md)
 
 ```text
-请按 https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/install-ai.md 帮我在 DSH 添加「一起试试」索引源并安装「一起写作」。
+请用 Git 浅克隆 https://gitee.com/chosenecho/try-together.git，按 document/install-ai.md 在 DSH 添加 Gitee 索引源并安装「一起写作」。
 ```
 
 ## 开始使用
