@@ -66,6 +66,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 -B scripts/index/sync.py --check --gitee "$RUNNER_TEMP/domestic.json"
       - name: Publish and verify public Gitee mirrors
         env:
