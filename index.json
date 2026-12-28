@@ -40,12 +40,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.6.2",
-          "publishTimestamp": 1798450266,
+          "version": "0.7.0",
+          "publishTimestamp": 1798456722,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/read-together",
-            "commit": "54daa2ba9b709f3b06539f37d8228fe6b8b21c65"
+            "commit": "558cf134eb65f9e52be07591498092d651df439d"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
@@ -54,11 +54,23 @@
       ],
       "description": {
         "zh": "与 AI 一起读 PDF。选中原文就能引用、提问或翻译，读到重要的地方可以加书签。",
-        "en": "Read PDFs with AI. Select a passage to quote it, ask a question, or translate it. Bookmark pages to revisit later."
+        "en": "Read PDFs with AI. Select a passage to quote it, ask a question, or translate it. Bookmark pages to revisit later.",
+        "ja": "AI と一緒に PDF を読みましょう。文章を選んで引用、質問、翻訳ができます。読み返したいページにはしおりを付けられます。",
+        "es": "Lee PDF con la IA. Selecciona un fragmento para citarlo, hacer preguntas o traducirlo. Añade marcadores para volver a las páginas que te interesen.",
+        "fr": "Lisez des PDF avec l’IA. Sélectionnez un passage pour le citer, poser une question ou le traduire. Ajoutez des signets pour retrouver vos pages.",
+        "de": "Lies PDFs mit KI. Markiere Text, um ihn zu zitieren, Fragen zu stellen oder ihn übersetzen zu lassen. Setze Lesezeichen, um Seiten wiederzufinden.",
+        "ru": "Читайте PDF с ИИ. Выделите фрагмент, чтобы процитировать его, задать вопрос или получить перевод. Добавляйте закладки, чтобы быстро вернуться к нужным страницам.",
+        "pt": "Leia PDFs com a IA. Selecione um trecho para citá-lo, fazer uma pergunta ou traduzi-lo. Adicione marcadores para voltar às páginas de interesse."
       },
       "title": {
         "zh": "一起阅读",
-        "en": "Read Together"
+        "en": "Read Together",
+        "ja": "一緒に読む",
+        "es": "Leer juntos",
+        "fr": "Lire ensemble",
+        "de": "Gemeinsam lesen",
+        "ru": "Читаем вместе",
+        "pt": "Ler juntos"
       },
       "name": "dsh-reading-together",
       "icon": "https://raw.githubusercontent.com/ChosenEcho/read-together/main/icons/icon.png"
