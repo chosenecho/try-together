@@ -35,7 +35,7 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 | 说清楚想要什么 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我做一个读书计划」，点「澄清」，按需回答，再检查草稿。 |
 | 把口述变成草稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-local-dictation/main/icon.svg" width="28" height="28" alt=""> [一起听写](https://github.com/ChosenEcho/dsh-local-dictation#readme) | 在 Windows x64 Desktop 按 `Ctrl+M`，按提示准备模型，再开麦。 |
 
-一起听写限 Windows x64 Desktop，首次需下载约 615 MB 模型。听写整理和澄清可能在发送消息前调用会话模型。[数据与隐私](document/privacy.md) · [常见问题](document/faq.md)
+一起听写限 Windows x64 Desktop，首次需下载约 615 MB 模型。听写整理和澄清可能在发送消息前就把文字交给模型。使用辅助模型时，整理文字的提供方可能与对话不同。[数据与隐私](document/privacy.md) · [常见问题](document/faq.md)
 
 [![一起试试 · 周末读书会实机演示](document/showcase/cover.png)](document/showcase/README.md)
 
