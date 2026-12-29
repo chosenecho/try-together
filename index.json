@@ -9,12 +9,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.8.1",
-          "publishTimestamp": 1798460910,
+          "version": "0.8.2",
+          "publishTimestamp": 1798517177,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/write-together",
-            "commit": "bab2fff50ad284dfd9d25e62c6ade1287f778ddd"
+            "commit": "ec14b8db0fa182dce219c57c4d0759d5dd9ed783"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
@@ -40,12 +40,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.7.0",
-          "publishTimestamp": 1798456722,
+          "version": "0.7.1",
+          "publishTimestamp": 1798517167,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/read-together",
-            "commit": "558cf134eb65f9e52be07591498092d651df439d"
+            "commit": "def42342e9e8d9346eb2157260a43df9a9d38607"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
@@ -83,12 +83,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.7.0",
-          "publishTimestamp": 1798460551,
+          "version": "0.7.1",
+          "publishTimestamp": 1798517186,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/draw-together",
-            "commit": "0917a7dfea96b2a6df29a9b64eb5d171a4db1f64"
+            "commit": "8cbb3a067799d5cf160bf35471ff0167c2d6920f"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
@@ -114,12 +114,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.6.0",
-          "publishTimestamp": 1798460551,
+          "version": "0.6.1",
+          "publishTimestamp": 1798517158,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/memory-together",
-            "commit": "24b2c546e160ae4e6bc3f5dd1571cdabd4510607"
+            "commit": "2a9e4a3f61c70fc7b10bc91409152b96a3e94234"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
@@ -167,12 +167,12 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGZpbGw9IiM5OENERUUiIGQ9Ik0xMiAxNGExMiAxMiAwIDAgMSAyNCAwdjZhMTIgMTIgMCAwIDEtMjQgMFoiLz48cGF0aCBmaWxsPSIjQzJFOUZEIiBkPSJNMTIgMTRhMTIgMTIgMCAwIDEgMjEuNi03LjJMMTIgMjFaIi8+PHBhdGggZmlsbD0iIzU5QTZEOSIgZD0iTTE2LjggMjkuNiAzNiAxM3Y3YTEyIDEyIDAgMCAxLTE5LjIgOS42WiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBFNDg3QiIgc3Ryb2tlLXdpZHRoPSIzIiBkPSJNMTggMTR2Nm02LTExdjE2bTYtMTJ2OCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxODZFRSIgc3Ryb2tlLXdpZHRoPSI0IiBkPSJNNSAyMGExOSAxOSAwIDAgMCAzOCAwTTI0IDM5djVNMTYgNDRoMTYiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMzOUFFRjMiIHN0cm9rZS13aWR0aD0iNCIgZD0iTTUgMjBxMCA2LjUgNC41IDEyIi8+PC9zdmc+",
       "versions": [
         {
-          "version": "0.4.2",
-          "publishTimestamp": 1798456064,
+          "version": "0.5.0",
+          "publishTimestamp": 1798517203,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/dsh-local-dictation",
-            "commit": "6845e0f422a50e2ccc69533ff35cf1276c4b7d49"
+            "commit": "c6e549c2f2aacc168d95b948b5ae3ed1d4ce222c"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
@@ -210,12 +210,12 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxODZFRSIgc3Ryb2tlLXdpZHRoPSIzLjgiIGQ9Ik0xNCAzMiA3IDM4di05UTMgMjcgMyAyMVYxM3EwLTggOS04aDE4cTggMCA4IDh2MS41Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzlBRUYzIiBzdHJva2Utd2lkdGg9IjMuMyIgZD0iTTExIDEzLjdoMTZNMTEgMjFoNSIvPjxwYXRoIGZpbGw9IiMxMDkwNUUiIGQ9Ik0yNiAxOWgxMnE4IDAgOCA4djVxMCA1LTUgN3Y2bC04LTVoLTdxLTggMC04LTh2LTVxMC04IDgtOFoiLz48cGF0aCBmaWxsPSIjNjhEOTk5IiBkPSJNMjYgMTloNkwxOCAzM3YtNnEwLTggOC04WiIvPjxwYXRoIGZpbGw9IiMwODg0NjUiIGQ9Ik0zMyA0MCA0MSAzM3YxMloiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNFREZGRkYiIHN0cm9rZS13aWR0aD0iMy42IiBkPSJtMjUuNSAyOS4zIDQuNSA0LjUgOS05Ii8+PC9zdmc+",
       "versions": [
         {
-          "version": "2.1.1",
-          "publishTimestamp": 1798449039,
+          "version": "2.2.0",
+          "publishTimestamp": 1798517195,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/dsh-clarify",
-            "commit": "d88b646a64a7b22fb3e9fc824bbda9ebddc90e60"
+            "commit": "df7c3029e35d6f85580dc7b765901b8d6b9450dc"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
