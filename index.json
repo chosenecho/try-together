@@ -40,12 +40,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.7.1",
-          "publishTimestamp": 1798517167,
+          "version": "0.8.0",
+          "publishTimestamp": 1798544387,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/read-together",
-            "commit": "def42342e9e8d9346eb2157260a43df9a9d38607"
+            "commit": "606d0ac45151b2c234d2b135956fe6711d0d05e5"
           },
           "engines": {
             "dsh": "0.4.0-rc.1"
