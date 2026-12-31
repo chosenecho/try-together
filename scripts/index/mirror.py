@@ -151,20 +151,8 @@ def publish(path):
     git('fetch', '--no-tags', public, MAIN)
     prev = git('rev-parse', 'FETCH_HEAD')
     verify_default(public, prev)
-    # One-time withdrawal of Write Together v0.9.0. Only accept the exact
-    # public catalog preceding that release, including all other plugins.
-    if prev == '167ef741a617705c0dc960c9d1af4ddf8aa53744':
-        original = json.loads(git('show', '2c5740ddcba1e8a8bf5e356b492db845fedc5db0:index.json'))
-        if catalog != original:
-            raise ValueError('Expected the exact pre-0.9.0 catalog')
-    else:
-        check_previous(json.loads(git('show', prev + ':index.json')), catalog)
+    check_previous(json.loads(git('show', prev + ':index.json')), catalog)
     check_history(prev, upstream)
-    tag = 'refs/tags/v0.9.0'
-    withdrawn = 'ff4b55249a1229cdb080e301e9089d022645d8db'
-    writing = CN + 'write-together.git'
-    if refs(writing, tag).get(tag) == withdrawn and not refs(GH + 'write-together.git', tag):
-        git('push', '--force-with-lease=' + tag + ':' + withdrawn, remote('write-together'), ':' + tag)
     with TemporaryDirectory() as tmp:
         os.environ['GIT_INDEX_FILE'] = str(Path(tmp) / 'index')
         try:
