@@ -231,12 +231,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798768562,
+          "version": "0.2.0",
+          "publishTimestamp": 1798787502,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/music-together",
-            "commit": "4c6c23a957e6808dd912873ec36f535de8dcac10"
+            "commit": "da7dd24d0b27295b14ba6def5e628f4e2b05cdc9"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -274,12 +274,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798768544,
+          "version": "0.1.1",
+          "publishTimestamp": 1798787482,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/world-together",
-            "commit": "231fc692d0c589589c797afbc7448f7e9f4ea949"
+            "commit": "156978f20b50ab13a632af7003e62a3cb4ea245c"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -317,12 +317,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798768545,
+          "version": "0.1.1",
+          "publishTimestamp": 1798787481,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/design-together",
-            "commit": "eb8084c8dccd4a443ddc55c9a8db09721855e8c0"
+            "commit": "9b8370c1fbc2f1ac7e6b1178f426219f522eda2d"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
