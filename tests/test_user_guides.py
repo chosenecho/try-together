@@ -96,5 +96,12 @@ def test_installation_paths():
     assert not (ROOT / "document/install.md").exists()
     assert not (ROOT / "document/installation").exists()
     entries = json.loads(read("index.json"))["plugins"]
+    testing = {"dsh-music-together", "dsh-world-together", "dsh-design-together"}
+    expected = [(title + ("（测试中）" if name in testing else ""), repo, name)
+                for title, repo, name in members()]
     assert sorted((p["title"]["zh"], p["repository"]["url"].split("/")[-1], p["name"])
-                  for p in entries) == sorted(members())
+                  for p in entries) == sorted(expected)
+    for entry in entries:
+        if entry["name"] in testing:
+            assert entry["title"]["en"].endswith(" (In testing)")
+            assert f'{entry["repository"]["url"]}#readme) **测试中**' in home

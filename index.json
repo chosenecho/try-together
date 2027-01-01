@@ -254,14 +254,14 @@
         "pt": "Componha com a IA, edite notas e compare finais. Salve a partitura ou exporte a música inteira em WAV."
       },
       "title": {
-        "zh": "一起音乐",
-        "en": "Music Together",
-        "ja": "一緒に音楽",
-        "es": "Música juntos",
-        "fr": "Musique ensemble",
-        "de": "Gemeinsam musizieren",
-        "ru": "Музыка вместе",
-        "pt": "Música em conjunto"
+        "zh": "一起音乐（测试中）",
+        "en": "Music Together (In testing)",
+        "ja": "一緒に音楽（テスト中）",
+        "es": "Música juntos (En pruebas)",
+        "fr": "Musique ensemble (En test)",
+        "de": "Gemeinsam musizieren (Im Test)",
+        "ru": "Музыка вместе (Тестируется)",
+        "pt": "Música em conjunto (Em teste)"
       },
       "name": "dsh-music-together",
       "icon": "https://raw.githubusercontent.com/ChosenEcho/music-together/main/icons/icon.png"
@@ -297,14 +297,14 @@
         "pt": "Siga um rio e compare curvas na mesma escala nos mapas incluídos. Você decide se a IA pode ver e mover o mapa."
       },
       "title": {
-        "zh": "一起看世界",
-        "en": "Explore Together",
-        "ja": "一緒に世界を見る",
-        "es": "Explorar el mundo juntos",
-        "fr": "Explorer le monde ensemble",
-        "de": "Gemeinsam die Welt erkunden",
-        "ru": "Смотрим мир вместе",
-        "pt": "Explorar o mundo juntos"
+        "zh": "一起看世界（测试中）",
+        "en": "Explore Together (In testing)",
+        "ja": "一緒に世界を見る（テスト中）",
+        "es": "Explorar el mundo juntos (En pruebas)",
+        "fr": "Explorer le monde ensemble (En test)",
+        "de": "Gemeinsam die Welt erkunden (Im Test)",
+        "ru": "Смотрим мир вместе (Тестируется)",
+        "pt": "Explorar o mundo juntos (Em teste)"
       },
       "name": "dsh-world-together",
       "icon": "https://raw.githubusercontent.com/ChosenEcho/world-together/main/icons/icon.png"
@@ -340,14 +340,14 @@
         "pt": "Organize um cômodo ou bancada em 2D com a IA. Confira medidas, passagens e o espaço para abrir uma porta."
       },
       "title": {
-        "zh": "一起设计",
-        "en": "Design Together",
-        "ja": "一緒に設計",
-        "es": "Diseñemos juntos",
-        "fr": "Concevons ensemble",
-        "de": "Gemeinsam planen",
-        "ru": "Проектируем вместе",
-        "pt": "Projetar juntos"
+        "zh": "一起设计（测试中）",
+        "en": "Design Together (In testing)",
+        "ja": "一緒に設計（テスト中）",
+        "es": "Diseñemos juntos (En pruebas)",
+        "fr": "Concevons ensemble (En test)",
+        "de": "Gemeinsam planen (Im Test)",
+        "ru": "Проектируем вместе (Тестируется)",
+        "pt": "Projetar juntos (Em teste)"
       },
       "name": "dsh-design-together",
       "icon": "https://raw.githubusercontent.com/ChosenEcho/design-together/main/icons/icon.png"
