@@ -40,15 +40,15 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.8.1",
-          "publishTimestamp": 1798545628,
+          "version": "0.8.2",
+          "publishTimestamp": 1798769560,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/read-together",
-            "commit": "33754d78ba38d82fffa000702097a3de45a674ec"
+            "commit": "9388494d2a663dc75422513dbf689e8c4b973df8"
           },
           "engines": {
-            "dsh": ">=0.4.0-rc.1 <=0.4.0-rc.2"
+            "dsh": "0.4.0-rc.2"
           }
         }
       ],
@@ -210,15 +210,15 @@
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMxODZFRSIgc3Ryb2tlLXdpZHRoPSIzLjgiIGQ9Ik0xNCAzMiA3IDM4di05UTMgMjcgMyAyMVYxM3EwLTggOS04aDE4cTggMCA4IDh2MS41Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzlBRUYzIiBzdHJva2Utd2lkdGg9IjMuMyIgZD0iTTExIDEzLjdoMTZNMTEgMjFoNSIvPjxwYXRoIGZpbGw9IiMxMDkwNUUiIGQ9Ik0yNiAxOWgxMnE4IDAgOCA4djVxMCA1LTUgN3Y2bC04LTVoLTdxLTggMC04LTh2LTVxMC04IDgtOFoiLz48cGF0aCBmaWxsPSIjNjhEOTk5IiBkPSJNMjYgMTloNkwxOCAzM3YtNnEwLTggOC04WiIvPjxwYXRoIGZpbGw9IiMwODg0NjUiIGQ9Ik0zMyA0MCA0MSAzM3YxMloiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNFREZGRkYiIHN0cm9rZS13aWR0aD0iMy42IiBkPSJtMjUuNSAyOS4zIDQuNSA0LjUgOS05Ii8+PC9zdmc+",
       "versions": [
         {
-          "version": "2.2.1",
-          "publishTimestamp": 1798545627,
+          "version": "2.2.2",
+          "publishTimestamp": 1798769559,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/dsh-clarify",
-            "commit": "a8e1806f5e5069aa65a593fe3a7091ddffe396d9"
+            "commit": "297c9b502d3f023122754d5e08aad1ee726c3463"
           },
           "engines": {
-            "dsh": ">=0.4.0-rc.1 <=0.4.0-rc.2"
+            "dsh": "0.4.0-rc.2"
           }
         }
       ]
