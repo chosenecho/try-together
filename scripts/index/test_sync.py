@@ -164,7 +164,7 @@ class SyncTest(unittest.TestCase):
 
     def test_first_release_requires_exact_host(self):
         self.tag = 'v0.1.0'
-        for key in ('music', 'world', 'design', 'photography', 'experiment', 'play'):
+        for key in ('music', 'world', 'design', 'photography', 'experiment', 'play', 'investigate'):
             name = f'dsh-{key}-together'
             plugin = entry(name)
             plugin['versions'][0]['version'] = '0.0.1'

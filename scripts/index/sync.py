@@ -100,7 +100,8 @@ def update(plugin, get=api, *, icons=None):
     if not isinstance(engine, str) or not engine.strip():
         raise ValueError('Missing Harness compatibility for ' + name)
     if (name in {'dsh-music-together', 'dsh-world-together', 'dsh-design-together',
-                 'dsh-photography-together', 'dsh-experiment-together', 'dsh-play-together'}
+                 'dsh-photography-together', 'dsh-experiment-together', 'dsh-play-together',
+                 'dsh-investigate-together'}
             and version == '0.1.0' and engine != '0.4.0-rc.2'):
         raise ValueError('Unexpected first release DSH compatibility for ' + name)
     icon = check_archive(repo, release, pkg)
@@ -130,7 +131,7 @@ def update(plugin, get=api, *, icons=None):
 def validate(plugins):
     if (len(plugins) != len(REGISTRY) or {p['name'] for p in plugins} != set(REGISTRY)
             or len({repository_for(p) for p in plugins}) != len(REGISTRY)):
-        raise ValueError('Expected exactly the twelve registered plugins')
+        raise ValueError('Expected exactly the thirteen registered plugins')
     if latest_only(plugins) != plugins:
         raise ValueError('Only one stable release per package is allowed')
 

@@ -7,10 +7,11 @@ const catalog = JSON.parse(readFileSync(process.argv[2] ?? new URL('../../index.
 assert.deepEqual(catalog.title, {zh: '一起试试', en: 'Try Together'});
 const domestic = process.argv[3] === '--gitee';
 const remaining = new Set(Object.keys(registry));
-assert.equal(remaining.size, 12, 'The catalog must contain twelve registered packages');
+assert.equal(remaining.size, 13, 'The catalog must contain thirteen registered packages');
 const testing = new Map([
   ['dsh-music-together', '一起音乐'], ['dsh-world-together', '一起看世界'], ['dsh-design-together', '一起设计'],
   ['dsh-photography-together', '一起摄影'], ['dsh-experiment-together', '一起实验'], ['dsh-play-together', '一起玩'],
+  ['dsh-investigate-together', '一起考察'],
 ]);
 const suffixes = {
   zh: '（测试中）', en: ' (In testing)', ja: '（テスト中）', es: ' (En pruebas)',
@@ -24,6 +25,9 @@ for (const plugin of catalog.plugins) {
     assert(plugin.title[lang].trim() && plugin.description[lang].trim(), name);
   }
   assert(remaining.delete(name), 'Unexpected or duplicate package: ' + name);
+  if (name === 'dsh-investigate-together') {
+    assert.equal(plugin.title.en, 'Investigate Together' + suffixes.en, name);
+  }
   if (testing.has(name)) {
     assert.equal(plugin.title.zh, testing.get(name) + suffixes.zh, name);
     for (const [lang, suffix] of Object.entries(suffixes)) {

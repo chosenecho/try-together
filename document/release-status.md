@@ -1,14 +1,14 @@
-# 十二个插件的发布状态
+# 十三个插件的发布状态
 
 [系列首页](../README.md) · [发布状态工作流](../.github/workflows/release-status.yml) · [检查脚本](../scripts/check_release_status.py) · [公开索引](https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json)
 
-总仓每半小时从十二个插件的正式 Release 同步 [index.json](../index.json)，也可手动运行 [Sync plugin index](../.github/workflows/sync.yml)。本地只读核对用 `python -B scripts/index/sync.py --check`。
+总仓每半小时从十三个插件的正式 Release 同步 [index.json](../index.json)，也可手动运行 [Sync plugin index](../.github/workflows/sync.yml)。本地只读核对用 `python -B scripts/index/sync.py --check`。
 
 ## 国内镜像
 
 国内源是 `git+https://gitee.com/chosenecho/try-together.git`。DSH 从默认分支读取根目录的 `index.json`。不要使用会重定向的 Raw 地址。国内索引内嵌图标，保持正式版本、包名、DSH 要求和提交不变，下载指向 Gitee。
 
-同一工作流每半小时和手动触发时都会核对国内镜像，即使 GitHub 索引没有变化也会重试。先同步十二个插件的 main 和正式版本标签，匿名核对全部提交后再更新总仓。同步不强推、不删除分支或覆盖已有标签。若失败，先查 Actions 日志和冲突的引用，修复后重新运行 Sync plugin index。不要在 Gitee 上强制从 GitHub 导入总仓，否则国内索引将被海外版覆盖。
+同一工作流每半小时和手动触发时都会核对国内镜像，即使 GitHub 索引没有变化也会重试。先同步十三个插件的 main 和正式版本标签，匿名核对全部提交后再更新总仓。同步不强推、不删除分支或覆盖已有标签。若失败，先查 Actions 日志和冲突的引用，修复后重新运行 Sync plugin index。不要在 Gitee 上强制从 GitHub 导入总仓，否则国内索引将被海外版覆盖。
 
 专用公钥在 Gitee 个人设置中，私钥只交给 GitHub 总仓 Actions 的 `GITEE_MIRROR_SSH_KEY`。这是账号级 Git 权限。轮换时先添加新公钥并替换密钥，手动运行验证后撤销旧公钥。主机密钥变化时先独立核实，再更新固定值。
 
@@ -32,9 +32,9 @@
 python -X utf8 -B scripts/check_release_status.py
 ```
 
-检查十二个插件仓库首页的 AI 安装入口。每个插件显示最高正式版标签、远端 main 的提交前缀和核对结果。加 `--json` 可取得完整提交、对应 CI 链接、资产 SHA-256 和具体差异。所有条目通过时退出码为 0。发现差异、资料不全或网络故障时返回非零。检查只读，不创建发行版，也不修改或修复索引。
+检查十三个插件仓库首页的 AI 安装入口。每个插件显示最高正式版标签、远端 main 的提交前缀和核对结果。加 `--json` 可取得完整提交、对应 CI 链接、资产 SHA-256 和具体差异。所有条目通过时退出码为 0。发现差异、资料不全或网络故障时返回非零。检查只读，不创建发行版，也不修改或修复索引。
 
-- 核对十二个正式包与唯一仓库的对应关系。按数值选择已公开的最高正式版，忽略预发布、草稿和不规范的标签。
+- 核对十三个正式包与唯一仓库的对应关系。按数值选择已公开的最高正式版，忽略预发布、草稿和不规范的标签。
 - 核对公开安装索引和总仓 main 中的 `index.json`。逐包核对来源、标签提交、包名、版本和 DSH 兼容范围。
 - 检查标签提交和当前 main 各自的 push CI、实际执行的 L0–L2 步骤、回归命令和基线。相同提交只查一次。发布后只有文档、测试或安装索引变动时，保留两个提交的证据，不要求再发一版。
 - 从公开地址下载发行包，核对 GitHub 资产摘要、校验文件、安装入口和插件自身文件与标签的内容。允许文本换行差异。依赖目录随整包摘要核对，不与源码树逐文件比较。全程不解包到磁盘、不运行下载代码。
@@ -49,7 +49,7 @@ python -X utf8 -B scripts/check_release_status.py
 python -X utf8 -B scripts/check_release_status.py --workspace ../TryTogether.code-workspace
 ```
 
-本机模式额外检查十二个插件和系列总仓的 Git 状态。根据 origin 定位仓库，忽略在研目录。未提交文件、本地 HEAD 与远端不一致、包清单版本落后或超前都会列出。
+本机模式额外检查十三个插件和系列总仓的 Git 状态。根据 origin 定位仓库，忽略在研目录。未提交文件、本地 HEAD 与远端不一致、包清单版本落后或超前都会列出。
 
 已有的 `.regression/report.json` 会与包身份、版本、用例清单和基线差异核对。缺少本机报告时 JSON 标为 `absent`。历史报告没有提交标识时 `commit` 为 `null`，不能证明是该提交的回归结果。正式验收以精确对应提交且实际执行回归的远端 CI 为据。工作树有变动时应在目标插件仓重新验证。
 

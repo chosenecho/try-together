@@ -18,7 +18,7 @@ MAIN = 'refs/heads/main'
 SERIES = 'try-together'
 ALLOWED = {'write-together', 'read-together', 'draw-together', 'memory-together',
            'dsh-local-dictation', 'dsh-clarify', 'music-together', 'world-together', 'design-together',
-           'photography-together', 'experiment-together', 'play-together', SERIES}
+           'photography-together', 'experiment-together', 'play-together', 'investigate-together', SERIES}
 
 
 def domestic(catalog, icons):

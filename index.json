@@ -480,6 +480,49 @@
       },
       "name": "dsh-play-together",
       "icon": "https://raw.githubusercontent.com/ChosenEcho/play-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/investigate-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/investigate-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1798792445,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/investigate-together",
+            "commit": "e06724dde1ca2da6af7021607c8306aa4a6d5e0e"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "收藏材料，并排看细节，追溯观察和推断的依据。",
+        "en": "Collect sources, compare details and trace observations and inferences.",
+        "ja": "資料を集め、細部を比較し、観察や推論の根拠をたどります。",
+        "es": "Reúne fuentes, compara detalles y rastrea las pruebas.",
+        "fr": "Recueillez des sources, comparez les détails et retrouvez les preuves.",
+        "de": "Quellen sammeln, Details vergleichen und Belege prüfen.",
+        "ru": "Собирайте материалы, сравнивайте детали и проверяйте основания выводов.",
+        "pt": "Reúna fontes, compare detalhes e confira evidências."
+      },
+      "title": {
+        "zh": "一起考察（测试中）",
+        "en": "Investigate Together (In testing)",
+        "ja": "一緒に調べる（テスト中）",
+        "es": "Investigar juntos (En pruebas)",
+        "fr": "Enquêter ensemble (En test)",
+        "de": "Gemeinsam forschen (Im Test)",
+        "ru": "Исследуем вместе (Тестируется)",
+        "pt": "Investigar juntos (Em teste)"
+      },
+      "name": "dsh-investigate-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/investigate-together/main/icons/icon.png"
     }
   ],
   "title": {

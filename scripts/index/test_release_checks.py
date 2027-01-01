@@ -21,7 +21,8 @@ class SeriesTests(unittest.TestCase):
             self.assertRaises(ValueError, check_registry, registry)
 
     def test_new_repositories_cannot_be_swapped(self):
-        for left, right in (('music', 'world'), ('photography', 'experiment'), ('experiment', 'play')):
+        for left, right in (('music', 'world'), ('photography', 'experiment'), ('experiment', 'play'),
+                            ('play', 'investigate')):
             with self.subTest(left=left, right=right):
                 registry = copy.deepcopy(REGISTRY)
                 first, second = registry[f'dsh-{left}-together'], registry[f'dsh-{right}-together']

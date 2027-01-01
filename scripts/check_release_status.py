@@ -30,6 +30,7 @@ MEMBERS = {
     "photography-together": "dsh-photography-together",
     "experiment-together": "dsh-experiment-together",
     "play-together": "dsh-play-together",
+    "investigate-together": "dsh-investigate-together",
 }
 
 
@@ -186,7 +187,8 @@ def verify_index(entry, pkg, repo, sha):
     require(len(entry["versions"]) == 1, "expected one release")
     version = entry["versions"][0]
     if repo in {"music-together", "world-together", "design-together",
-                "photography-together", "experiment-together", "play-together"} and pkg["version"] == "0.1.0":
+                "photography-together", "experiment-together", "play-together",
+                "investigate-together"} and pkg["version"] == "0.1.0":
         require(pkg["engines"]["dsh"] == "0.4.0-rc.2", "unexpected first release DSH compatibility")
     require(version["version"] == pkg["version"] and version["engines"]["dsh"] == pkg["engines"]["dsh"]
             and version["source"] == dict(type="git", url=url, commit=sha), "stale index or wrong source")

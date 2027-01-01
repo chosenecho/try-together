@@ -39,5 +39,8 @@
   },
   "dsh-play-together": {
     "repo": "play-together"
+  },
+  "dsh-investigate-together": {
+    "repo": "investigate-together"
   }
 }

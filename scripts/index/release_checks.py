@@ -22,13 +22,14 @@ PACKAGES = {
     'dsh-photography-together': 'photography-together',
     'dsh-experiment-together': 'experiment-together',
     'dsh-play-together': 'play-together',
+    'dsh-investigate-together': 'investigate-together',
 }
 
 
 def check_registry(registry):
     if ({name: spec['repo'] for name, spec in registry.items()} != PACKAGES
             or len(set(PACKAGES.values())) != len(PACKAGES)):
-        raise ValueError('Registry does not contain the twelve official package and repository pairs')
+        raise ValueError('Registry does not contain the thirteen official package and repository pairs')
     previous = [s['previous'] for s in registry.values() if 'previous' in s]
     if set(previous) & PACKAGES.keys() or len(set(previous)) != len(previous):
         raise ValueError('Conflicting historical package names')

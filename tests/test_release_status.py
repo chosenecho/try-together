@@ -20,9 +20,9 @@ PKG = {"name": NAME, "version": "0.6.0", "engines": {"dsh": "rc"},
        "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}}
 
 
-def test_names_are_the_twelve_documented_products():
+def test_names_are_the_thirteen_documented_products():
     text = (Path(audit.__file__).parents[1] / "README.md").read_text(encoding="utf8")
-    assert len(set(audit.MEMBERS.values())) == len(audit.MEMBERS) == 12
+    assert len(set(audit.MEMBERS.values())) == len(audit.MEMBERS) == 13
     for repo, name in audit.MEMBERS.items():
         assert f"[{repo}](https://github.com/ChosenEcho/{repo}) | `{name}`" in text
 
@@ -65,7 +65,7 @@ def test_index_and_commit_are_both_required():
         audit.verify_index(entry, PKG, REPO, "b" * 40)
 
 
-@pytest.mark.parametrize("key", ["music", "world", "design", "photography", "experiment", "play"])
+@pytest.mark.parametrize("key", ["music", "world", "design", "photography", "experiment", "play", "investigate"])
 def test_initial_release_pins_exact_host_even_if_index_matches_manifest(key):
     repo = key + "-together"
     name = "dsh-" + repo
