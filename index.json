@@ -231,12 +231,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.2.0",
-          "publishTimestamp": 1798787502,
+          "version": "0.2.1",
+          "publishTimestamp": 1798795838,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/music-together",
-            "commit": "da7dd24d0b27295b14ba6def5e628f4e2b05cdc9"
+            "commit": "3a116cf83fb89d5ba9bd4fd1043d479a9231581f"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -274,12 +274,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1798787482,
+          "version": "0.1.2",
+          "publishTimestamp": 1798795811,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/world-together",
-            "commit": "156978f20b50ab13a632af7003e62a3cb4ea245c"
+            "commit": "2d81190e82ab1573ffa6f320bf4251ba42acd2af"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -317,12 +317,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1798787481,
+          "version": "0.1.2",
+          "publishTimestamp": 1798795811,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/design-together",
-            "commit": "9b8370c1fbc2f1ac7e6b1178f426219f522eda2d"
+            "commit": "5c8fbe0ad6c53c0559b27d6c20240e8e226d6d40"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -403,12 +403,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798790311,
+          "version": "0.1.1",
+          "publishTimestamp": 1798795810,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/experiment-together",
-            "commit": "6caf3f64fac0234a5d571bc9cd5ae918846bdb66"
+            "commit": "af487557cc4b3715114c7801bb9ae21bdc0a29e4"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -446,12 +446,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798790219,
+          "version": "0.1.1",
+          "publishTimestamp": 1798795810,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/play-together",
-            "commit": "cbcc6f272d7c01535a0a3690091807775ccb79b9"
+            "commit": "59269ce515379303c83d053f623cb9328466294d"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
@@ -489,12 +489,12 @@
       "author": "ChosenEcho",
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1798792445,
+          "version": "0.1.2",
+          "publishTimestamp": 1798795830,
           "source": {
             "type": "git",
             "url": "https://github.com/ChosenEcho/investigate-together",
-            "commit": "e06724dde1ca2da6af7021607c8306aa4a6d5e0e"
+            "commit": "0cb99afb39c7ccc11ac1ea854ab844eda8cfd264"
           },
           "engines": {
             "dsh": "0.4.0-rc.2"
