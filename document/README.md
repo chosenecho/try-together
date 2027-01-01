@@ -2,11 +2,27 @@
 
 [系列首页](../README.md) · [维护约定](../AGENTS.md)
 
-## 使用插件
+## 想试一个插件
+
+从[六个插件和安装方法](../README.md#安装)开始。手边没有素材，可以直接用[短文](showcase/riverside.txt)、[共读 PDF](showcase/riverside.pdf) 或[河边插图](showcase/riverside.svg)。
 
 [实机演示与示例文件](showcase/README.md) · [让 AI 安装](install-ai.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
 
 [发布记录](releases/README.md) · [分享文案与演示素材](share.md) · [反馈与维护](feedback.md)
+
+## 想了解产品方向
+
+| 想知道什么 | 从这里读 |
+| --- | --- |
+| 为什么做这个系列，哪些判断留给模型 | [为什么叫「一起试试」](product-vision.md) |
+| 现在有哪些承诺，哪些事情由用户决定 | [系列产品需求](product-requirements.md) |
+| 一个兴趣方向是否值得单独做插件 | [候选产品与验证顺序](candidate-products.md) |
+| 十个方向分别要做什么，技术上还缺什么 | [十个方向的评审结论与验证条件](candidates/decisions.md) |
+| 手改以后 AI 能否接续，离开以后能否带走作品 | [真实模型、宿主和十个原型的验证边界](candidates/verification.md) |
+| 新设想落到一次使用中是什么样 | [从兴趣出发的十个方向](candidates/interests.md) |
+| 哪些场景今天就可以试 | [离线体验版](studio/README.md) |
+
+产品理念说明取舍。候选方案和审查记录用于讨论。判断实际功能时，先查系列需求，再查对应插件仓的 `docs/PRD.md`。
 
 ## 要改什么
 

@@ -1,6 +1,14 @@
 # 一起试试 · Try Together
 
-在 DeepSeek Harness（DSH）里，和 AI 一起读书、写作、画画。说出想法，补充细节，让 AI 记住你的偏好。六个插件都能单独安装。
+**有件事一直想试试？可以从你最感兴趣的那一点开始。**
+
+读到一句喜欢的话，想找人聊聊那个用得妙的字。脑子里有个故事，想看看换个结尾会怎样。或者，今天只想随手画几笔，看看 AI 会把它们接成什么。
+
+一起试试是为 DeepSeek Harness（DSH）做的六个插件。你可以和 AI 看同一页书、改同一篇稿子、画同一张画。想省事，就把整件事交给它。哪一处想自己来，动手改完，再让它接着做。
+
+[选一个插件](#开始使用) · [看实机演示](document/showcase/README.md) · [我们为什么做一起试试](document/product-vision.md)
+
+**[下载离线体验版](https://github.com/ChosenEcho/try-together/releases/download/studio-2027-01-01/TryTogether-Studio-2027-01-01.zip)**　给一段骑车上桥的画面配乐，挪动书房里的椅子，或给两段摆动录像计时。解压后打开 `index.html`。[七种动手体验和三份文字示例](document/studio/README.md)
 
 ## 安装
 
@@ -26,13 +34,15 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 
 ## 开始使用
 
+六个插件都能单独安装。挑一个你现在用得上的就行。
+
 | 想做什么 | 选哪个插件 | 装好后试一下 |
 | --- | --- | --- |
-| 让 AI 记得我的习惯 | <img src="https://raw.githubusercontent.com/ChosenEcho/memory-together/main/icons/icon.png" width="28" height="28" alt=""> [一起记忆](https://github.com/ChosenEcho/memory-together#readme) | 告诉它「我习惯先看结论」，过几轮到设置页查看记忆。 |
-| 看懂一段 PDF | <img src="https://raw.githubusercontent.com/ChosenEcho/read-together/main/icons/icon.png" width="28" height="28" alt=""> [一起阅读](https://github.com/ChosenEcho/read-together#readme) | 选一段正文，点「引用」，再问「这段的依据是什么？」 |
-| 和 AI 轮流改稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/write-together/main/icons/icon.png" width="28" height="28" alt=""> [一起写作](https://github.com/ChosenEcho/write-together#readme) | 让 AI 起草一篇游记。自己改第一段，再请它按你的语气续写。 |
-| 把草图画完整 | <img src="https://raw.githubusercontent.com/ChosenEcho/draw-together/main/icons/icon.png" width="28" height="28" alt=""> [一起画画](https://github.com/ChosenEcho/draw-together#readme) | 让 AI 打开画布。画个圆，再说「把这个圆画成西瓜」。 |
-| 说清楚想要什么 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我做一个读书计划」，点「澄清」，按需回答，再检查草稿。 |
+| 聊聊书里的一个字 | <img src="https://raw.githubusercontent.com/ChosenEcho/read-together/main/icons/icon.png" width="28" height="28" alt=""> [一起阅读](https://github.com/ChosenEcho/read-together#readme) | 打开正文可正常提取的 PDF，选中原文，点「引用」，问「这里换个字，味道会变吗？」 |
+| 给故事换个结尾 | <img src="https://raw.githubusercontent.com/ChosenEcho/write-together/main/icons/icon.png" width="28" height="28" alt=""> [一起写作](https://github.com/ChosenEcho/write-together#readme) | 自己写最后一句，请 AI 改前一段，让故事自然地走到这里。 |
+| 从几笔草图开始 | <img src="https://raw.githubusercontent.com/ChosenEcho/draw-together/main/icons/icon.png" width="28" height="28" alt=""> [一起画画](https://github.com/ChosenEcho/draw-together#readme) | 在画布上画一道弧线，说「就着这条线画一座桥，桥底留够一条小船通过」。 |
+| 让 AI 逐渐了解我的偏好 | <img src="https://raw.githubusercontent.com/ChosenEcho/memory-together/main/icons/icon.png" width="28" height="28" alt=""> [一起记忆](https://github.com/ChosenEcho/memory-together#readme) | 聊聊你喜欢怎样读书。在设置里查看记忆，发现不准确的地方，回到对话里请 AI 更正。 |
+| 把想法说得更具体 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我写一封读书会邀请」，点「澄清」，挑想回答的问题，检查更新后的草稿。 |
 | 把口述变成草稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-local-dictation/main/icon.svg" width="28" height="28" alt=""> [一起听写](https://github.com/ChosenEcho/dsh-local-dictation#readme) | 在 Windows x64 Desktop 按 `Ctrl+M`，按提示准备模型，再开麦。 |
 
 一起听写限 Windows x64 Desktop，首次需下载约 615 MB 模型。听写整理和澄清可能在发送消息前就把文字交给模型。使用辅助模型时，整理文字的提供方可能与对话不同。[数据与隐私](document/privacy.md) · [常见问题](document/faq.md)
@@ -40,6 +50,18 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 [![一起试试 · 周末读书会实机演示](document/showcase/cover.png)](document/showcase/README.md)
 
 [下载 79 秒合辑](https://raw.githubusercontent.com/ChosenEcho/try-together/main/document/showcase/together.mp4) · [首次系列发布](document/releases/series-2026-12-27.md) · [分享文案与素材包](document/share.md) · [反馈与维护](document/feedback.md)
+
+## 在河边，试三件小事
+
+**读一句。** 打开[两页选文](document/showcase/riverside.pdf)，翻到第二页《水里的桥》。
+
+> 河水把一座桥，慢慢读成了两座。
+
+如果写成「照成了两座」，你更喜欢哪一句？选中原文，和 AI 聊聊。
+
+**改一句。** [另一篇同题短文](document/showcase/riverside.txt)里，孩子在桥下放落叶，看哪一片先过桥。结尾是「我也挑了一片叶子，蹲下来，等他喊开始」。把它换成「天快黑了，我也该回家了」，再请 AI 写出第三种结尾。
+
+**画一笔。** 看看[这幅河边插图](document/showcase/riverside.svg)。如果由你来画，会把小船放在哪儿？可以让 AI 先画出河面和远山，把船留给自己。
 
 ## 试一次从口述到成稿
 
@@ -66,7 +88,7 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 
 ## 在研与候选
 
-一起逛仍在开发。其他设想见[候选产品](document/candidate-products.md)。
+一起逛仍在开发。[离线体验版](document/studio/README.md)先试了十个方向。你可以凭耳朵改旋律，或者从一座桥出发，沿着河找到入海口。[看看这些方向的设计](document/candidate-products.md)。它们尚未列入上面的安装清单。
 
 ## 开发与维护
 
