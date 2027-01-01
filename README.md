@@ -4,7 +4,7 @@
 
 读到一句喜欢的话，想找人聊聊那个用得妙的字。脑子里有个故事，想看看换个结尾会怎样。或者，今天只想随手画几笔，看看 AI 会把它们接成什么。
 
-一起试试是为 DeepSeek Harness（DSH）做的九个插件。你可以和 AI 看同一页书、改同一篇稿子、画同一张画。想省事，就把整件事交给它。哪一处想自己来，动手改完，再让它接着做。
+一起试试是为 DeepSeek Harness（DSH）做的十二个插件。你可以和 AI 看同一页书、改同一篇稿子、画同一张画。想省事，就把整件事交给它。哪一处想自己来，动手改完，再让它接着做。
 
 [选一个插件](#开始使用) · [看实机演示](document/showcase/README.md) · [我们为什么做一起试试](document/product-vision.md)
 
@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 
 ## 开始使用
 
-九个插件都能单独安装。**一起音乐、一起看世界、一起设计正在测试中**，支持 DSH `0.4.0-rc.2`。在「发现」里按下表的中文名搜索，点「安装」。
+十二个插件都能单独安装。**一起音乐、一起看世界、一起设计、一起摄影、一起实验、一起玩正在测试中**，支持 DSH `0.4.0-rc.2`。在「发现」里按下表的中文名搜索，点「安装」。
 
 | 想做什么 | 选哪个插件 | 装好后试一下 |
 | --- | --- | --- |
@@ -44,6 +44,9 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 | 给一段画面配乐 | <img src="https://raw.githubusercontent.com/ChosenEcho/music-together/main/icons/icon.png" width="28" height="28" alt=""> [一起音乐](https://github.com/ChosenEcho/music-together#readme) **测试中** | 「写一段骑车上桥的旋律。」试听后，自己改一拍，请 AI 只接着写结尾。 |
 | 沿一条河走到海边 | <img src="https://raw.githubusercontent.com/ChosenEcho/world-together/main/icons/icon.png" width="28" height="28" alt=""> [一起看世界](https://github.com/ChosenEcho/world-together#readme) **测试中** | 在奥里克选一段河道，问「从这里往下游走，会在哪里入海？」 |
 | 试摆房间和工作台 | <img src="https://raw.githubusercontent.com/ChosenEcho/design-together/main/icons/icon.png" width="28" height="28" alt=""> [一起设计](https://github.com/ChosenEcho/design-together#readme) **测试中** | 把椅子挪到自己喜欢的位置，再问「现在柜门能开到底吗？」 |
+| 挑一组照片 | <img src="https://raw.githubusercontent.com/ChosenEcho/photography-together/main/icons/icon.png" width="28" height="28" alt=""> [一起摄影](https://github.com/ChosenEcho/photography-together#readme) **测试中** | 把重拍的两张并排放大，选出你想留下的那一张。 |
+| 复核摆动录像 | <img src="https://raw.githubusercontent.com/ChosenEcho/experiment-together/main/icons/icon.png" width="28" height="28" alt=""> [一起实验](https://github.com/ChosenEcho/experiment-together#readme) **测试中** | 对照两次摆动，把其中一次过线的位置移一帧，看看结果变了多少。 |
+| 逛雾港夜市 | <img src="https://raw.githubusercontent.com/ChosenEcho/play-together/main/icons/icon.png" width="28" height="28" alt=""> [一起玩](https://github.com/ChosenEcho/play-together#readme) **测试中** | 和 AI 讨价还价，或从上次报价分出另一局，换个开价试试。 |
 | 让 AI 逐渐了解我的偏好 | <img src="https://raw.githubusercontent.com/ChosenEcho/memory-together/main/icons/icon.png" width="28" height="28" alt=""> [一起记忆](https://github.com/ChosenEcho/memory-together#readme) | 聊聊你喜欢怎样读书。在设置里查看记忆，发现不准确的地方，回到对话里请 AI 更正。 |
 | 把想法说得更具体 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我写一封读书会邀请」，点「澄清」，挑想回答的问题，检查更新后的草稿。 |
 | 把口述变成草稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-local-dictation/main/icon.svg" width="28" height="28" alt=""> [一起听写](https://github.com/ChosenEcho/dsh-local-dictation#readme) | 在 Windows x64 Desktop 按 `Ctrl+M`，按提示准备模型，再开麦。 |
@@ -89,6 +92,9 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 | 一起音乐 · Music Together | [music-together](https://github.com/ChosenEcho/music-together) | `dsh-music-together` |
 | 一起看世界 · Explore Together | [world-together](https://github.com/ChosenEcho/world-together) | `dsh-world-together` |
 | 一起设计 · Design Together | [design-together](https://github.com/ChosenEcho/design-together) | `dsh-design-together` |
+| 一起摄影 · Photography Together | [photography-together](https://github.com/ChosenEcho/photography-together) | `dsh-photography-together` |
+| 一起实验 · Experiment Together | [experiment-together](https://github.com/ChosenEcho/experiment-together) | `dsh-experiment-together` |
+| 一起玩 · Play Together | [play-together](https://github.com/ChosenEcho/play-together) | `dsh-play-together` |
 | 一起说清 · Clarify Together | [dsh-clarify](https://github.com/ChosenEcho/dsh-clarify) | `dsh-clarify-together` |
 | 一起听写 · Dictate Together | [dsh-local-dictation](https://github.com/ChosenEcho/dsh-local-dictation) | `dsh-voice-input-together` |
 

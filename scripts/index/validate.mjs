@@ -7,7 +7,15 @@ const catalog = JSON.parse(readFileSync(process.argv[2] ?? new URL('../../index.
 assert.deepEqual(catalog.title, {zh: '一起试试', en: 'Try Together'});
 const domestic = process.argv[3] === '--gitee';
 const remaining = new Set(Object.keys(registry));
-assert.equal(remaining.size, 9, 'The catalog must contain nine registered packages');
+assert.equal(remaining.size, 12, 'The catalog must contain twelve registered packages');
+const testing = new Map([
+  ['dsh-music-together', '一起音乐'], ['dsh-world-together', '一起看世界'], ['dsh-design-together', '一起设计'],
+  ['dsh-photography-together', '一起摄影'], ['dsh-experiment-together', '一起实验'], ['dsh-play-together', '一起玩'],
+]);
+const suffixes = {
+  zh: '（测试中）', en: ' (In testing)', ja: '（テスト中）', es: ' (En pruebas)',
+  fr: ' (En test)', de: ' (Im Test)', ru: ' (Тестируется)', pt: ' (Em teste)',
+};
 const repositories = new Set();
 const targets = new Map();
 for (const plugin of catalog.plugins) {
@@ -16,6 +24,14 @@ for (const plugin of catalog.plugins) {
     assert(plugin.title[lang].trim() && plugin.description[lang].trim(), name);
   }
   assert(remaining.delete(name), 'Unexpected or duplicate package: ' + name);
+  if (testing.has(name)) {
+    assert.equal(plugin.title.zh, testing.get(name) + suffixes.zh, name);
+    for (const [lang, suffix] of Object.entries(suffixes)) {
+      const title = plugin.title[lang];
+      assert(title?.endsWith(suffix) && title.slice(0, -suffix.length).trim(), name + ' title ' + lang);
+      assert(plugin.description[lang]?.trim(), name + ' description ' + lang);
+    }
+  }
   if (['dsh-clarify-together', 'dsh-voice-input-together'].includes(name)) {
     const prefix = 'data:image/svg+xml;base64,';
     assert(plugin.icon.startsWith(prefix), name);
@@ -40,7 +56,7 @@ for (const plugin of catalog.plugins) {
   assert.equal(release.source.url, url, name);
   assert.match(release.source.commit, /^[a-f0-9]{40}$/, name);
   targets.set(name, 'git+' + url + '.git#' + release.source.commit);
-  if (['dsh-music-together', 'dsh-world-together', 'dsh-design-together'].includes(name) && release.version === '0.1.0') {
+  if (testing.has(name) && release.version === '0.1.0') {
     assert.equal(release.engines.dsh, '0.4.0-rc.2', name);
   }
   assert(release.engines.dsh.trim(), 'Missing DSH compatibility: ' + name);

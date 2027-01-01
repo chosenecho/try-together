@@ -25,12 +25,16 @@ class MirrorTest(TestCase):
         self.assertNotIn('github.com', json.dumps(result))
 
     def test_expand_existing_mirror_without_retagging(self):
-        new = {f'dsh-{key}-together' for key in ('music', 'world', 'design')}
+        new = {f'dsh-{key}-together' for key in ('photography', 'experiment', 'play')}
         result = domestic(self.index, self.icons)
         previous = [p for p in result['plugins'] if p['name'] not in new]
-        self.assertEqual(len(previous), 6)
+        self.assertEqual(len(previous), 9)
         check_previous({'plugins': previous}, result)
-        for name in new:
+        last_batch = {f'dsh-{key}-together' for key in ('music', 'world', 'design')}
+        original = [p for p in previous if p['name'] not in last_batch]
+        self.assertEqual(len(original), 6)
+        check_previous({'plugins': original}, result)
+        for name in new | last_batch:
             repo = name.removeprefix('dsh-')
             self.assertEqual(remote(repo), f'ssh://git@ssh.gitee.com:443/chosenecho/{repo}.git')
             plugin = next(p for p in result['plugins'] if p['name'] == name)
@@ -81,7 +85,8 @@ class MirrorTest(TestCase):
     def test_first_push_to_empty_mirrors(self, refs, git):
         tag = 'refs/tags/v0.1.0'
         want = {MAIN: 'b', tag: 'a'}
-        for repo in ('music-together', 'world-together', 'design-together'):
+        for repo in ('music-together', 'world-together', 'design-together',
+                     'photography-together', 'experiment-together', 'play-together'):
             with self.subTest(repo=repo):
                 refs.side_effect = [want, {}, want]
                 sync_plugin(repo, {'version': '0.1.0', 'source': {'commit': 'a'}})
@@ -108,7 +113,7 @@ class MirrorTest(TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / 'catalog.json'
             path.write_text(json.dumps(domestic(self.index, self.icons)), encoding='utf8')
-            for failed in (4, 9):
+            for failed in (4, 9, 12):
                 sync_plugin.reset_mock()
                 sync_plugin.side_effect = [None] * (failed - 1) + [ValueError('network unavailable')]
                 with self.assertRaisesRegex(ValueError, 'network unavailable'):

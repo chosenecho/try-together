@@ -4,7 +4,7 @@
 
 ## 想试一个插件
 
-从[六个插件和安装方法](../README.md#安装)开始。手边没有素材，可以直接用[短文](showcase/riverside.txt)、[共读 PDF](showcase/riverside.pdf) 或[河边插图](showcase/riverside.svg)。
+从[插件和安装方法](../README.md#安装)开始。手边没有素材，可以直接用[短文](showcase/riverside.txt)、[共读 PDF](showcase/riverside.pdf) 或[河边插图](showcase/riverside.svg)。
 
 [实机演示与示例文件](showcase/README.md) · [让 AI 安装](install-ai.md) · [数据与隐私](privacy.md) · [常见问题与反馈](faq.md)
 
@@ -17,6 +17,8 @@
 | 为什么做这个系列，哪些判断留给模型 | [为什么叫「一起试试」](product-vision.md) |
 | 现在有哪些承诺，哪些事情由用户决定 | [系列产品需求](product-requirements.md) |
 | 一个兴趣方向是否值得单独做插件 | [候选产品与验证顺序](candidate-products.md) |
+| 如何只收藏，或接着查证材料 | [考察与收藏评审](candidates/investigate/review.md) |
+| 临时互动作品能否安全运行和重开 | [试验场评审](candidates/playground/review.md) |
 | 十个方向分别要做什么，技术上还缺什么 | [十个方向的评审结论与验证条件](candidates/decisions.md) |
 | 手改以后 AI 能否接续，离开以后能否带走作品 | [真实模型、宿主和十个原型的验证边界](candidates/verification.md) |
 | 新设想落到一次使用中是什么样 | [从兴趣出发的十个方向](candidates/interests.md) |
@@ -30,7 +32,7 @@
 
 | 问题 | 在哪里维护 |
 | --- | --- |
-| 哪些插件已正式加入，委托和接手有哪些边界 | [系列产品需求](product-requirements.md)定义正式成员与共同职责。[九个正式插件](../README.md#开始使用)可分别查看源码。 |
+| 哪些插件已正式加入，委托和接手有哪些边界 | [系列产品需求](product-requirements.md)定义正式成员与共同职责。[十二个正式插件](../README.md#开始使用)可分别查看源码。 |
 | 插件如何独立开发、验证、发布 | [开发规范](development-guidelines.md)规定工程范围。具体命令、候选包和回归基线归各插件仓。 |
 | 产品图标、交互、文案、语言和无障碍怎么处理 | [界面规范](interface-guidelines.md)定义共同原则。具体操作、状态和失败反馈归插件的界面文档。 |
 | 已有项目怎样并入系列 | [接入已有插件](onboarding.md)说明身份核对、文档映射、测试缺口和改名影响。只有设想时先查[候选方向](candidate-products.md)。 |
@@ -57,7 +59,7 @@ python -B -m pytest -q tests -p no:cacheprovider
 python -B -m unittest discover -s scripts/index
 ```
 
-以上命令验证本仓导航、九个正式成员与仓库、包名的对应关系及准备清单是否重复、图标与发行包校验的离线用例、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
+以上命令验证本仓导航、十二个正式成员与仓库、包名的对应关系及准备清单是否重复、图标与发行包校验的离线用例、场景读取和模型中继的本地逻辑。无需相邻仓库、宿主、凭据或在线模型。插件行为在各自仓库验收。
 
 ## 保留的工具与资料
 

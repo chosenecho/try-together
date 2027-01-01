@@ -351,6 +351,135 @@
       },
       "name": "dsh-design-together",
       "icon": "https://raw.githubusercontent.com/ChosenEcho/design-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/photography-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/photography-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798790409,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/photography-together",
+            "commit": "69542c5dbf73d456378fae90b804bc58da22e657"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "在本机比较照片，保留重拍参照和选择。每组最多 12 张，保存仅含预览。",
+        "en": "Compare locally and track retakes and choices. Up to 12 photos. Only previews are saved.",
+        "ja": "端末で写真を比べ、撮り直しと選択を記録します。最大12枚。保存はプレビューのみ。",
+        "es": "Compara fotos localmente y guarda referencias y elecciones. Hasta 12 fotos. Solo se guardan vistas previas.",
+        "fr": "Comparez les photos en local et gardez vos choix et reprises. 12 photos maximum. Seuls les aperçus sont enregistrés.",
+        "de": "Fotos lokal vergleichen und Auswahl und neue Aufnahmen festhalten. Bis zu 12 Fotos. Nur Vorschauen werden gespeichert.",
+        "ru": "Сравнивайте снимки локально и сохраняйте выбор и пересъёмки. До 12 фото. Сохраняются только превью.",
+        "pt": "Compare fotos localmente e guarde escolhas e novas tomadas. Até 12 fotos. Somente prévias são salvas."
+      },
+      "title": {
+        "zh": "一起摄影（测试中）",
+        "en": "Photography Together (In testing)",
+        "ja": "一緒に写真（テスト中）",
+        "es": "Fotografía en compañía (En pruebas)",
+        "fr": "Photographier ensemble (En test)",
+        "de": "Gemeinsam fotografieren (Im Test)",
+        "ru": "Фотографируем вместе (Тестируется)",
+        "pt": "Fotografar juntos (Em teste)"
+      },
+      "name": "dsh-photography-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/photography-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/experiment-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/experiment-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798790311,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/experiment-together",
+            "commit": "6caf3f64fac0234a5d571bc9cd5ae918846bdb66"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "对照摆动录像，复核每次过线",
+        "en": "Compare pendulum videos and inspect crossings",
+        "ja": "振り子の動画と通過を比較",
+        "es": "Comparar vídeos de péndulos",
+        "fr": "Comparer les passages du pendule",
+        "de": "Pendeldurchgänge vergleichen",
+        "ru": "Сравнение колебаний по видео",
+        "pt": "Comparar vídeos de pêndulos"
+      },
+      "title": {
+        "zh": "一起实验（测试中）",
+        "en": "Experiment Together (In testing)",
+        "ja": "一緒に実験（テスト中）",
+        "es": "Experimentar juntos (En pruebas)",
+        "fr": "Expérimenter ensemble (En test)",
+        "de": "Gemeinsam experimentieren (Im Test)",
+        "ru": "Экспериментируем вместе (Тестируется)",
+        "pt": "Experimentar juntos (Em teste)"
+      },
+      "name": "dsh-experiment-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/experiment-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/play-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/play-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798790219,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/play-together",
+            "commit": "cbcc6f272d7c01535a0a3690091807775ccb79b9"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "随口接戏不记账。正式交易自动保存在此设备。",
+        "en": "Improvise in chat without trading. Trades save on this device.",
+        "ja": "雑談では取引しません。取引はこの端末に自動保存。",
+        "es": "Improvisa sin comerciar. Las operaciones se guardan en este dispositivo.",
+        "fr": "Improviser sans transaction. Les ventes sont enregistrées sur cet appareil.",
+        "de": "Chat ohne Buchung. Handel wird auf diesem Gerät gespeichert.",
+        "ru": "Разговор без сделок. Сделки сохраняются на этом устройстве.",
+        "pt": "Improvisa sem negociar. As transações ficam neste dispositivo."
+      },
+      "title": {
+        "zh": "一起玩（测试中）",
+        "en": "Play Together (In testing)",
+        "ja": "一緒に遊ぶ（テスト中）",
+        "es": "Jugar juntos (En pruebas)",
+        "fr": "Jouer ensemble (En test)",
+        "de": "Zusammen spielen (Im Test)",
+        "ru": "Играем вместе (Тестируется)",
+        "pt": "Jogar juntos (Em teste)"
+      },
+      "name": "dsh-play-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/play-together/main/icons/icon.png"
     }
   ],
   "title": {

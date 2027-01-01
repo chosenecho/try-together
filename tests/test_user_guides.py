@@ -19,7 +19,7 @@ def members():
     rows = re.findall(
         r"^\| (一起\S+) · [^|]+ \| \[([\w-]+)\]\(https://github\.com/ChosenEcho/\2\) "
         r"\| `(dsh-[\w-]+)` \|$", read("README.md"), re.M)
-    assert len(rows) == 9
+    assert len(rows) == 12
     return rows
 
 
@@ -96,7 +96,8 @@ def test_installation_paths():
     assert not (ROOT / "document/install.md").exists()
     assert not (ROOT / "document/installation").exists()
     entries = json.loads(read("index.json"))["plugins"]
-    testing = {"dsh-music-together", "dsh-world-together", "dsh-design-together"}
+    testing = {"dsh-music-together", "dsh-world-together", "dsh-design-together",
+               "dsh-photography-together", "dsh-experiment-together", "dsh-play-together"}
     expected = [(title + ("（测试中）" if name in testing else ""), repo, name)
                 for title, repo, name in members()]
     assert sorted((p["title"]["zh"], p["repository"]["url"].split("/")[-1], p["name"])
