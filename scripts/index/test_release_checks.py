@@ -20,6 +20,12 @@ class SeriesTests(unittest.TestCase):
             registry[bad] = registry.pop('dsh-drawing-together')
             self.assertRaises(ValueError, check_registry, registry)
 
+    def test_new_repositories_cannot_be_swapped(self):
+        registry = copy.deepcopy(REGISTRY)
+        music, world = registry['dsh-music-together'], registry['dsh-world-together']
+        music['repo'], world['repo'] = world['repo'], music['repo']
+        self.assertRaises(ValueError, check_registry, registry)
+
     def test_reject_ambiguous_alias(self):
         registry = copy.deepcopy(REGISTRY)
         for bad in ('dsh-writing', 'dsh-reading-together'):

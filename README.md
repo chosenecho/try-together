@@ -4,7 +4,7 @@
 
 读到一句喜欢的话，想找人聊聊那个用得妙的字。脑子里有个故事，想看看换个结尾会怎样。或者，今天只想随手画几笔，看看 AI 会把它们接成什么。
 
-一起试试是为 DeepSeek Harness（DSH）做的六个插件。你可以和 AI 看同一页书、改同一篇稿子、画同一张画。想省事，就把整件事交给它。哪一处想自己来，动手改完，再让它接着做。
+一起试试是为 DeepSeek Harness（DSH）做的九个插件。你可以和 AI 看同一页书、改同一篇稿子、画同一张画。想省事，就把整件事交给它。哪一处想自己来，动手改完，再让它接着做。
 
 [选一个插件](#开始使用) · [看实机演示](document/showcase/README.md) · [我们为什么做一起试试](document/product-vision.md)
 
@@ -34,13 +34,16 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 
 ## 开始使用
 
-六个插件都能单独安装。挑一个你现在用得上的就行。
+九个插件都能单独安装。音乐、看世界和设计支持 DSH `0.4.0-rc.2`。在「发现」里按下表的中文名搜索，点「安装」。
 
 | 想做什么 | 选哪个插件 | 装好后试一下 |
 | --- | --- | --- |
 | 聊聊书里的一个字 | <img src="https://raw.githubusercontent.com/ChosenEcho/read-together/main/icons/icon.png" width="28" height="28" alt=""> [一起阅读](https://github.com/ChosenEcho/read-together#readme) | 打开正文可正常提取的 PDF，选中原文，点「引用」，问「这里换个字，味道会变吗？」 |
 | 给故事换个结尾 | <img src="https://raw.githubusercontent.com/ChosenEcho/write-together/main/icons/icon.png" width="28" height="28" alt=""> [一起写作](https://github.com/ChosenEcho/write-together#readme) | 自己写最后一句，请 AI 改前一段，让故事自然地走到这里。 |
 | 从几笔草图开始 | <img src="https://raw.githubusercontent.com/ChosenEcho/draw-together/main/icons/icon.png" width="28" height="28" alt=""> [一起画画](https://github.com/ChosenEcho/draw-together#readme) | 在画布上画一道弧线，说「就着这条线画一座桥，桥底留够一条小船通过」。 |
+| 给一段画面配乐 | <img src="https://raw.githubusercontent.com/ChosenEcho/music-together/main/icons/icon.png" width="28" height="28" alt=""> [一起音乐](https://github.com/ChosenEcho/music-together#readme) | 「写一段骑车上桥的旋律。」试听后，自己改一拍，请 AI 只接着写结尾。 |
+| 沿一条河走到海边 | <img src="https://raw.githubusercontent.com/ChosenEcho/world-together/main/icons/icon.png" width="28" height="28" alt=""> [一起看世界](https://github.com/ChosenEcho/world-together#readme) | 在奥里克选一段河道，问「从这里往下游走，会在哪里入海？」 |
+| 试摆房间和工作台 | <img src="https://raw.githubusercontent.com/ChosenEcho/design-together/main/icons/icon.png" width="28" height="28" alt=""> [一起设计](https://github.com/ChosenEcho/design-together#readme) | 把椅子挪到自己喜欢的位置，再问「现在柜门能开到底吗？」 |
 | 让 AI 逐渐了解我的偏好 | <img src="https://raw.githubusercontent.com/ChosenEcho/memory-together/main/icons/icon.png" width="28" height="28" alt=""> [一起记忆](https://github.com/ChosenEcho/memory-together#readme) | 聊聊你喜欢怎样读书。在设置里查看记忆，发现不准确的地方，回到对话里请 AI 更正。 |
 | 把想法说得更具体 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-clarify/main/icon.svg" width="28" height="28" alt=""> [一起说清](https://github.com/ChosenEcho/dsh-clarify#readme) | 输入「帮我写一封读书会邀请」，点「澄清」，挑想回答的问题，检查更新后的草稿。 |
 | 把口述变成草稿 | <img src="https://raw.githubusercontent.com/ChosenEcho/dsh-local-dictation/main/icon.svg" width="28" height="28" alt=""> [一起听写](https://github.com/ChosenEcho/dsh-local-dictation#readme) | 在 Windows x64 Desktop 按 `Ctrl+M`，按提示准备模型，再开麦。 |
@@ -83,12 +86,15 @@ https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json
 | 一起阅读 · Read Together | [read-together](https://github.com/ChosenEcho/read-together) | `dsh-reading-together` |
 | 一起写作 · Write Together | [write-together](https://github.com/ChosenEcho/write-together) | `dsh-writing-together` |
 | 一起画画 · Draw Together | [draw-together](https://github.com/ChosenEcho/draw-together) | `dsh-drawing-together` |
+| 一起音乐 · Music Together | [music-together](https://github.com/ChosenEcho/music-together) | `dsh-music-together` |
+| 一起看世界 · Explore Together | [world-together](https://github.com/ChosenEcho/world-together) | `dsh-world-together` |
+| 一起设计 · Design Together | [design-together](https://github.com/ChosenEcho/design-together) | `dsh-design-together` |
 | 一起说清 · Clarify Together | [dsh-clarify](https://github.com/ChosenEcho/dsh-clarify) | `dsh-clarify-together` |
 | 一起听写 · Dictate Together | [dsh-local-dictation](https://github.com/ChosenEcho/dsh-local-dictation) | `dsh-voice-input-together` |
 
 ## 在研与候选
 
-一起逛仍在开发。[离线体验版](document/studio/README.md)先试了十个方向。你可以凭耳朵改旋律，或者从一座桥出发，沿着河找到入海口。[看看这些方向的设计](document/candidate-products.md)。它们尚未列入上面的安装清单。
+一起逛仍在开发。音乐、看世界和设计已有独立插件。[离线体验版](document/studio/README.md)保留了最初的十个方向，想给摆动录像计时、对照相片或试一场交易，也可以从那里开始。[查看设计与验证记录](document/candidate-products.md)。
 
 ## 开发与维护
 

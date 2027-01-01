@@ -21,5 +21,14 @@
   "dsh-clarify-together": {
     "repo": "dsh-clarify",
     "previous": "dsh-clarify"
+  },
+  "dsh-music-together": {
+    "repo": "music-together"
+  },
+  "dsh-world-together": {
+    "repo": "world-together"
+  },
+  "dsh-design-together": {
+    "repo": "design-together"
   }
 }

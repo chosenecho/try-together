@@ -20,9 +20,9 @@ PKG = {"name": NAME, "version": "0.6.0", "engines": {"dsh": "rc"},
        "dsh": {"bundle": {"patch": "./cordis.patch.yml"}}}
 
 
-def test_names_are_the_six_documented_products():
+def test_names_are_the_nine_documented_products():
     text = (Path(audit.__file__).parents[1] / "README.md").read_text(encoding="utf8")
-    assert len(set(audit.MEMBERS.values())) == len(audit.MEMBERS) == 6
+    assert len(set(audit.MEMBERS.values())) == len(audit.MEMBERS) == 9
     for repo, name in audit.MEMBERS.items():
         assert f"[{repo}](https://github.com/ChosenEcho/{repo}) | `{name}`" in text
 
@@ -63,6 +63,22 @@ def test_index_and_commit_are_both_required():
             audit.verify_index(dict(entry, **change), PKG, REPO, SHA)
     with pytest.raises(ValueError):
         audit.verify_index(entry, PKG, REPO, "b" * 40)
+
+
+@pytest.mark.parametrize("key", ["music", "world", "design"])
+def test_initial_release_pins_exact_host_even_if_index_matches_manifest(key):
+    repo = key + "-together"
+    name = "dsh-" + repo
+    assert audit.MEMBERS[repo] == name
+    url = "https://github.com/ChosenEcho/" + repo
+    pkg = dict(PKG, name=name, version="0.1.0", engines={"dsh": "0.4.0-rc.2"})
+    release = {"version": pkg["version"], "engines": pkg["engines"],
+               "source": {"url": url, "type": "git", "commit": SHA}}
+    entry = {"repository": {"url": url}, "name": name, "versions": [release]}
+    audit.verify_index(entry, pkg, repo, SHA)
+    pkg["engines"]["dsh"] = ">=0.4.0-rc.2"
+    with pytest.raises(ValueError, match="first release"):
+        audit.verify_index(entry, pkg, repo, SHA)
 
 
 def test_green_run_with_skipped_regression_or_wrong_sha_fails():

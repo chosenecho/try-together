@@ -19,7 +19,7 @@ def members():
     rows = re.findall(
         r"^\| (一起\S+) · [^|]+ \| \[([\w-]+)\]\(https://github\.com/ChosenEcho/\2\) "
         r"\| `(dsh-[\w-]+)` \|$", read("README.md"), re.M)
-    assert len(rows) == 6
+    assert len(rows) == 9
     return rows
 
 
@@ -56,12 +56,14 @@ def test_forms_match_faq_and_never_require_file_uploads():
         assert fields[-1]["attributes"]["options"][0]["required"] is True
 
 
-def test_desktop_showcase_covers_all_six_plugins():
+def test_desktop_showcase_covers_inaugural_six_plugins():
     folder = ROOT / "document/showcase"
     gallery = read("document/showcase/README.md")
     assert "](document/showcase/README.md)" in read("README.md")
     assert "](showcase/README.md)" in read("document/README.md")
-    assert set(re.findall(r"^## (.+)$", gallery, re.M)) == {name for name, _, _ in members()}
+    assert set(re.findall(r"^## (.+)$", gallery, re.M)) == {
+        "一起听写", "一起说清", "一起写作", "一起画画", "一起阅读", "一起记忆",
+    }
     for section in gallery.split("\n## ")[1:]:
         assert len(set(re.findall(r"\]\(([\w-]+\.png)\)", section))) >= 2
         assert section.count(".mp4)") == 1

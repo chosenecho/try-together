@@ -222,6 +222,135 @@
           }
         }
       ]
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/music-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/music-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798768562,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/music-together",
+            "commit": "4c6c23a957e6808dd912873ec36f535de8dcac10"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "和 AI 写一段旋律，自己改几拍，试听不同结尾。可保存曲谱或导出整曲 WAV。",
+        "en": "Write a short tune with AI, edit the notes and compare endings. Save the score or export the whole piece as WAV.",
+        "ja": "AI と短い曲を作り、音符を直して結末を聴き比べます。楽譜を保存したり、曲全体を WAV で書き出せます。",
+        "es": "Compón con la IA, modifica las notas y compara finales. Guarda la partitura o exporta la pieza en WAV.",
+        "fr": "Composez un air avec l’IA, modifiez les notes et écoutez plusieurs fins. Enregistrez la partition ou exportez le morceau en WAV.",
+        "de": "Schreibe mit der KI eine Melodie, ändere Noten und vergleiche Schlussvarianten. Speichere die Noten oder exportiere das ganze Stück als WAV.",
+        "ru": "Сочините мелодию с ИИ, меняйте ноты и сравнивайте концовки. Сохраните партитуру или экспортируйте всю пьесу в WAV.",
+        "pt": "Componha com a IA, edite notas e compare finais. Salve a partitura ou exporte a música inteira em WAV."
+      },
+      "title": {
+        "zh": "一起音乐",
+        "en": "Music Together",
+        "ja": "一緒に音楽",
+        "es": "Música juntos",
+        "fr": "Musique ensemble",
+        "de": "Gemeinsam musizieren",
+        "ru": "Музыка вместе",
+        "pt": "Música em conjunto"
+      },
+      "name": "dsh-music-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/music-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/world-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/world-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798768544,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/world-together",
+            "commit": "231fc692d0c589589c797afbc7448f7e9f4ea949"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "在内置地图上沿河找下游，等比例比较两个河湾。你可以选择是否让 AI 查看和移动地图。",
+        "en": "Follow a river downstream and compare bends at the same scale on built-in maps. You choose whether AI can see and move the map.",
+        "ja": "内蔵地図で川を下り、同じ縮尺で蛇行を比べます。AI に地図の閲覧と操作を許可するか選べます。",
+        "es": "Sigue un río y compara curvas a la misma escala en los mapas incluidos. Tú decides si la IA puede ver y mover el mapa.",
+        "fr": "Suivez un cours d’eau et comparez deux méandres à la même échelle sur les cartes intégrées. Vous décidez si l’IA peut voir et déplacer la carte.",
+        "de": "Folge einem Fluss auf den mitgelieferten Karten und vergleiche Flussbögen im selben Maßstab. Du entscheidest, ob die KI die Karte sehen und bewegen darf.",
+        "ru": "Проследите путь реки и сравните излучины в одном масштабе на встроенных картах. Вы решаете, может ли ИИ видеть и перемещать карту.",
+        "pt": "Siga um rio e compare curvas na mesma escala nos mapas incluídos. Você decide se a IA pode ver e mover o mapa."
+      },
+      "title": {
+        "zh": "一起看世界",
+        "en": "Explore Together",
+        "ja": "一緒に世界を見る",
+        "es": "Explorar el mundo juntos",
+        "fr": "Explorer le monde ensemble",
+        "de": "Gemeinsam die Welt erkunden",
+        "ru": "Смотрим мир вместе",
+        "pt": "Explorar o mundo juntos"
+      },
+      "name": "dsh-world-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/world-together/main/icons/icon.png"
+    },
+    {
+      "repository": {
+        "url": "https://github.com/ChosenEcho/design-together"
+      },
+      "homepage": "https://github.com/ChosenEcho/design-together#readme",
+      "author": "ChosenEcho",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798768545,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChosenEcho/design-together",
+            "commit": "eb8084c8dccd4a443ddc55c9a8db09721855e8c0"
+          },
+          "engines": {
+            "dsh": "0.4.0-rc.2"
+          }
+        }
+      ],
+      "description": {
+        "zh": "和 AI 在平面图上试摆家具或工作台物件，核对尺寸、通道和开门时会碰到哪里。",
+        "en": "Arrange a room or workbench with AI in 2D. Check dimensions, passage widths and the full swing of a door.",
+        "ja": "AI と平面図で家具や作業台の配置を試し、寸法や通路幅、扉の開閉範囲を確認できます。",
+        "es": "Organiza una habitación o mesa de trabajo con la IA en 2D. Comprueba medidas, pasos y el recorrido de una puerta.",
+        "fr": "Aménagez une pièce ou un établi en 2D avec l’IA. Vérifiez les dimensions, les passages et le débattement des portes.",
+        "de": "Plane ein Zimmer oder eine Werkbank mit der KI in 2D. Prüfe Maße, Durchgänge und den Schwenkbereich einer Tür.",
+        "ru": "Расставляйте предметы в комнате или на верстаке вместе с ИИ на плане. Проверяйте размеры, ширину прохода и траекторию двери.",
+        "pt": "Organize um cômodo ou bancada em 2D com a IA. Confira medidas, passagens e o espaço para abrir uma porta."
+      },
+      "title": {
+        "zh": "一起设计",
+        "en": "Design Together",
+        "ja": "一緒に設計",
+        "es": "Diseñemos juntos",
+        "fr": "Concevons ensemble",
+        "de": "Gemeinsam planen",
+        "ru": "Проектируем вместе",
+        "pt": "Projetar juntos"
+      },
+      "name": "dsh-design-together",
+      "icon": "https://raw.githubusercontent.com/ChosenEcho/design-together/main/icons/icon.png"
     }
   ],
   "title": {

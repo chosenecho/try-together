@@ -10,16 +10,24 @@ from xml.etree import ElementTree
 
 # This list is deliberately independent of the migration registry.
 PACKAGES = {
-    'dsh-writing-together', 'dsh-reading-together', 'dsh-drawing-together',
-    'dsh-memory-together', 'dsh-clarify-together', 'dsh-voice-input-together',
+    'dsh-writing-together': 'write-together',
+    'dsh-reading-together': 'read-together',
+    'dsh-drawing-together': 'draw-together',
+    'dsh-memory-together': 'memory-together',
+    'dsh-clarify-together': 'dsh-clarify',
+    'dsh-voice-input-together': 'dsh-local-dictation',
+    'dsh-music-together': 'music-together',
+    'dsh-world-together': 'world-together',
+    'dsh-design-together': 'design-together',
 }
 
 
 def check_registry(registry):
-    if registry.keys() != PACKAGES or len({s['repo'] for s in registry.values()}) != 6:
-        raise ValueError('Registry does not contain the six official packages')
+    if ({name: spec['repo'] for name, spec in registry.items()} != PACKAGES
+            or len(set(PACKAGES.values())) != len(PACKAGES)):
+        raise ValueError('Registry does not contain the nine official package and repository pairs')
     previous = [s['previous'] for s in registry.values() if 'previous' in s]
-    if set(previous) & PACKAGES or len(set(previous)) != len(previous):
+    if set(previous) & PACKAGES.keys() or len(set(previous)) != len(previous):
         raise ValueError('Conflicting historical package names')
 
 

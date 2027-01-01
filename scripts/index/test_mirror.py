@@ -24,6 +24,20 @@ class MirrorTest(TestCase):
             self.assertTrue(dst['icon'].startswith('data:image/png;base64,'))
         self.assertNotIn('github.com', json.dumps(result))
 
+    def test_expand_existing_mirror_without_retagging(self):
+        new = {f'dsh-{key}-together' for key in ('music', 'world', 'design')}
+        result = domestic(self.index, self.icons)
+        previous = [p for p in result['plugins'] if p['name'] not in new]
+        self.assertEqual(len(previous), 6)
+        check_previous({'plugins': previous}, result)
+        for name in new:
+            repo = name.removeprefix('dsh-')
+            self.assertEqual(remote(repo), f'ssh://git@ssh.gitee.com:443/chosenecho/{repo}.git')
+            plugin = next(p for p in result['plugins'] if p['name'] == name)
+            self.assertEqual(plugin['homepage'], f'https://gitee.com/chosenecho/{repo}#readme')
+            self.assertEqual(plugin['versions'][0]['engines'],
+                             next(p for p in self.index['plugins'] if p['name'] == name)['versions'][0]['engines'])
+
     def test_size_and_destinations(self):
         self.icons[self.index['plugins'][0]['name']] = bytes(32769)
         with self.assertRaises(ValueError):
@@ -63,6 +77,18 @@ class MirrorTest(TestCase):
         self.assertEqual(refs.call_count, 3)
 
     @patch('mirror.git')
+    @patch('mirror.refs')
+    def test_first_push_to_empty_mirrors(self, refs, git):
+        tag = 'refs/tags/v0.1.0'
+        want = {MAIN: 'b', tag: 'a'}
+        for repo in ('music-together', 'world-together', 'design-together'):
+            with self.subTest(repo=repo):
+                refs.side_effect = [want, {}, want]
+                sync_plugin(repo, {'version': '0.1.0', 'source': {'commit': 'a'}})
+                self.assertEqual(git.call_args.args, ('push', remote(repo), 'b:' + MAIN, 'a:' + tag))
+                self.assertEqual(refs.call_args.args, (f'https://gitee.com/chosenecho/{repo}.git', MAIN, tag))
+
+    @patch('mirror.git')
     def test_default_branch_must_match_main(self, git):
         from mirror import verify_default
         git.return_value = 'ref: refs/heads/main\tHEAD\na\tHEAD\na\trefs/heads/main'
@@ -79,13 +105,16 @@ class MirrorTest(TestCase):
         from mirror import publish
         from tempfile import TemporaryDirectory
         from pathlib import Path
-        sync_plugin.side_effect = [None, None, None, ValueError('network unavailable')]
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / 'catalog.json'
             path.write_text(json.dumps(domestic(self.index, self.icons)), encoding='utf8')
-            with self.assertRaisesRegex(ValueError, 'network unavailable'):
-                publish(path)
-        git.assert_not_called()
+            for failed in (4, 9):
+                sync_plugin.reset_mock()
+                sync_plugin.side_effect = [None] * (failed - 1) + [ValueError('network unavailable')]
+                with self.assertRaisesRegex(ValueError, 'network unavailable'):
+                    publish(path)
+                self.assertEqual(sync_plugin.call_count, failed)
+                git.assert_not_called()
 
     @patch('mirror.git')
     def test_only_adopt_matching_guide_edits(self, git):

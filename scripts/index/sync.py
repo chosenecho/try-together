@@ -1,4 +1,4 @@
-"""Keep the six DSH packages pinned to their highest published stable releases."""
+"""Keep the registered DSH packages pinned to their highest published stable releases."""
 import argparse
 import base64
 from datetime import datetime
@@ -99,6 +99,9 @@ def update(plugin, get=api, *, icons=None):
     engine = pkg.get('engines', {}).get('dsh')
     if not isinstance(engine, str) or not engine.strip():
         raise ValueError('Missing Harness compatibility for ' + name)
+    if (name in {'dsh-music-together', 'dsh-world-together', 'dsh-design-together'}
+            and version == '0.1.0' and engine != '0.4.0-rc.2'):
+        raise ValueError('Unexpected first release DSH compatibility for ' + name)
     icon = check_archive(repo, release, pkg)
     if icons is not None:
         icons[pkg["name"]] = icon
@@ -124,9 +127,9 @@ def update(plugin, get=api, *, icons=None):
 
 
 def validate(plugins):
-    if (len(plugins) != 6 or {p['name'] for p in plugins} != set(REGISTRY)
-            or len({repository_for(p) for p in plugins}) != 6):
-        raise ValueError('Expected exactly the six registered plugins')
+    if (len(plugins) != len(REGISTRY) or {p['name'] for p in plugins} != set(REGISTRY)
+            or len({repository_for(p) for p in plugins}) != len(REGISTRY)):
+        raise ValueError('Expected exactly the nine registered plugins')
     if latest_only(plugins) != plugins:
         raise ValueError('Only one stable release per package is allowed')
 

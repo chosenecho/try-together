@@ -162,6 +162,20 @@ class SyncTest(unittest.TestCase):
         self.assertRaises(ValueError, update, self.plugin, self.get)
         self.assertEqual(self.plugin, entry())
 
+    def test_first_release_requires_exact_host(self):
+        self.tag = 'v0.1.0'
+        for key in ('music', 'world', 'design'):
+            name = f'dsh-{key}-together'
+            plugin = entry(name)
+            plugin['versions'][0]['version'] = '0.0.1'
+            self.pkg.update(name=name, version='0.1.0', engines=dict(dsh='>=0.4.0-rc.2'))
+            with self.assertRaisesRegex(ValueError, 'first release'):
+                update(plugin, self.get)
+            self.pkg['engines']['dsh'] = '0.4.0-rc.2'
+            self.assertTrue(update(plugin, self.get))
+            self.assertFalse(update(plugin, self.get))
+            self.assertEqual(plugin['versions'][0]['source']['commit'], self.sha)
+
     def test_cleanup_and_noop(self):
         entries = [entry(n) for n in REGISTRY]
         old = copy.deepcopy(entries)

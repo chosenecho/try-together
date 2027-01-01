@@ -31,7 +31,7 @@ def test_member_directory():
     for _, repo, package in rows:
         assert re.fullmatch(r"\[([\w-]+)\]\(https://github\.com/ChosenEcho/\1\)", repo)
         assert re.fullmatch(r"`dsh-[a-z0-9-]+`", package)
-    assert len(names) == 6
+    assert len(names) == 9
 
 
 def test_package_migration():

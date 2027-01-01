@@ -30,7 +30,7 @@ jobs:
           package-manager-cache: false
       - name: Check GitHub catalog with DSH
         run: |
-          npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.4.0-rc.1
+          npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.4.0-rc.2
           node scripts/index/validate.mjs
       - name: Update index.json
         id: publish
@@ -69,6 +69,14 @@ jobs:
           git config --local user.name 'github-actions[bot]'
           git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 -B scripts/index/sync.py --check --gitee "$RUNNER_TEMP/domestic.json"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check Gitee catalog with DSH
+        run: |
+          npm install --prefix scripts/index --no-save --ignore-scripts @deepseek-ai/dsh-plugin-market-index@0.4.0-rc.2
+          node scripts/index/validate.mjs "$RUNNER_TEMP/domestic.json" --gitee
       - name: Publish and verify public Gitee mirrors
         env:
           MIRROR_KEY: ${{ secrets.GITEE_MIRROR_SSH_KEY }}

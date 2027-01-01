@@ -1,4 +1,4 @@
-import {parseMarketIndex} from '@deepseek-ai/dsh-plugin-market-index';
+import {marketInstallTarget, parseMarketIndex} from '@deepseek-ai/dsh-plugin-market-index';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -7,8 +7,9 @@ const catalog = JSON.parse(readFileSync(process.argv[2] ?? new URL('../../index.
 assert.deepEqual(catalog.title, {zh: '一起试试', en: 'Try Together'});
 const domestic = process.argv[3] === '--gitee';
 const remaining = new Set(Object.keys(registry));
-assert.equal(remaining.size, 6, 'The catalog must contain six registered packages');
+assert.equal(remaining.size, 9, 'The catalog must contain nine registered packages');
 const repositories = new Set();
+const targets = new Map();
 for (const plugin of catalog.plugins) {
   const {name, versions, repository} = plugin;
   for (const lang of ['zh', 'en']) {
@@ -28,7 +29,7 @@ for (const plugin of catalog.plugins) {
                  registry[name].repo + '/main/icons/icon.png', name);
   }
   const url = (domestic ? 'https://gitee.com/chosenecho/' : 'https://github.com/ChosenEcho/') + registry[name].repo;
-  if (domestic) assert.equal(plugin.homepage, url + '#readme');
+  assert.equal(plugin.homepage, url + '#readme');
   assert.equal(repository.url, url, name);
   assert(!repositories.has(url), 'Multiple packages for ' + url);
   repositories.add(url);
@@ -38,12 +39,19 @@ for (const plugin of catalog.plugins) {
   assert.equal(release.source.type, 'git', name);
   assert.equal(release.source.url, url, name);
   assert.match(release.source.commit, /^[a-f0-9]{40}$/, name);
+  targets.set(name, 'git+' + url + '.git#' + release.source.commit);
+  if (['dsh-music-together', 'dsh-world-together', 'dsh-design-together'].includes(name) && release.version === '0.1.0') {
+    assert.equal(release.engines.dsh, '0.4.0-rc.2', name);
+  }
   assert(release.engines.dsh.trim(), 'Missing DSH compatibility: ' + name);
 }
 assert.equal(remaining.size, 0, 'Missing packages: ' + [...remaining].join(', '));
 for (const url of domestic ? ['git+https://gitee.com/chosenecho/try-together.git'] : ['https://raw.githubusercontent.com/ChosenEcho/try-together/main/index.json',
                    'git+https://github.com/ChosenEcho/try-together.git']) {
   const index = parseMarketIndex(catalog, url);
-  assert.equal(index.plugins.length, 6);
+  assert.equal(index.plugins.length, repositories.size);
+  for (const {name, versions: [version]} of index.plugins) {
+    assert.deepEqual(marketInstallTarget(name, version), {spec: targets.get(name)}, name);
+  }
   console.log(url, index.plugins.length);
 }
